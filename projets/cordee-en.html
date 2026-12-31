@@ -1,0 +1,132 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ardan Peak</title>
+<style>
+@font-face{font-family:Archivo;src:url(../polices/archivo-latin.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:block}
+*{box-sizing:border-box;margin:0}
+html{background:var(--nuit);color:var(--encre);font:430 17px/1.4 Archivo,Arial,sans-serif;-webkit-text-size-adjust:100%;scrollbar-width:none;overscroll-behavior:none}
+html::-webkit-scrollbar{display:none}
+body{height:var(--long);overflow-x:clip}
+.scene{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;contain:strict}
+.scene>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+h1,h2,.geant{font-weight:430;font-stretch:122%;letter-spacing:-.05em;line-height:.95;text-wrap:balance}
+.t{position:absolute;opacity:0;visibility:hidden;will-change:transform,opacity}
+.croix{position:fixed;right:10px;top:10px;z-index:50;width:44px;height:44px;display:grid;place-items:center;opacity:.14;transition:opacity .2s;outline-offset:-4px}
+.croix svg{width:30px;height:30px;display:block}
+.croix:focus-visible{opacity:1!important}
+@media(hover:none){.croix{opacity:.5}}
+:focus-visible{outline:2px solid currentColor;outline-offset:6px}
+.lecteur{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.fixe body{height:auto}.fixe .scene{position:relative;height:auto;min-height:100vh;contain:none;overflow:clip}
+.fixe .t{position:relative;opacity:1;visibility:visible;transform:none!important;inset:auto;left:auto;right:auto;top:auto;bottom:auto}
+.credit{position:absolute;right:14px;bottom:10px;z-index:30;font:430 11px/1.2 Archivo,Arial,sans-serif;letter-spacing:0;opacity:0;pointer-events:none;color:#fff;text-shadow:0 0 4px #000,0 0 10px #000}
+.fixe .credit{position:relative;right:auto;bottom:auto;opacity:.8;padding:0 3.2vw 14px}
+:root{--nuit:#1d0612;--encre:#fff1ea;--long:950vh}
+.scene{background:linear-gradient(#0f0a18,#5c0e22)}
+.paroi{position:absolute;left:0;top:0;width:1600px;height:5250px;transform-origin:0 0;will-change:transform}
+.paroi>img{position:absolute;left:0;width:1600px;height:1313px;display:block;will-change:transform}
+.lampe{position:absolute;left:0;top:0;width:190px;height:190px;margin:-95px 0 0 -95px;will-change:transform;background:radial-gradient(circle,#fffdf6 0 3.500%,rgba(255,232,196,.85) 6%,rgba(255,206,160,.34) 17%,rgba(255,190,150,.1) 40%,transparent 66%)}
+.corde{position:absolute;left:0;top:0;width:100px;height:1.500px;margin-top:-.75px;transform-origin:0 50%;background:rgba(255,236,214,.62);will-change:transform}
+.nuage{position:absolute;left:0;top:0;width:150vw;min-width:1100px;will-change:transform;pointer-events:none}
+.flocons{position:absolute;left:0;top:-900px;width:max(100%,900px);height:calc(100% + 1800px);background:url(img/cordee/flocons.webp);will-change:transform;pointer-events:none}
+.ombre{position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,4,14,.62),rgba(22,4,14,.25) 38%,transparent 62%);pointer-events:none}
+.mots{position:absolute;inset:0;will-change:transform}
+.camp{position:absolute;left:clamp(18px,3.2vw,56px);width:min(46vw,760px)}
+.camp p{text-shadow:0 0 5px rgba(29,6,18,.6),0 0 22px rgba(29,6,18,.85)}
+.camp h1{font-size:clamp(54px,8.9vw,152px)}
+.camp h2{font-size:clamp(50px,7.8vw,134px)}
+.camp p{font-size:clamp(19px,1.95vw,32px);line-height:1.22;letter-spacing:-.025em;margin-top:.9em;max-width:17em;text-wrap:pretty}
+.camp video{display:block;width:min(54vw,900px);aspect-ratio:8/5;margin-bottom:5vh;background:#dfe7e8;border-radius:3px}
+.vote button{display:block;appearance:none;border:0;background:none;color:inherit;font:430 clamp(64px,12.500vw,214px)/.86 Archivo;font-stretch:122%;letter-spacing:-.065em;padding:.06em 0;margin-left:-.05em;cursor:pointer;transition:opacity .2s,transform .35s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){.vote:hover button{opacity:.32}.vote button:hover{opacity:1;transform:translateX(.09em)}}
+.vote button:active{transform:scale(.98)}
+.alti{position:absolute;right:clamp(14px,2.200vw,38px);top:50%;text-align:right;pointer-events:none}
+.alti b{position:absolute;right:40px;top:0;transform:translateY(-50%);white-space:nowrap;font:430 clamp(30px,3.500vw,60px)/1 Archivo;font-stretch:118%;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.regle{position:absolute;right:0;top:0;width:60px;will-change:transform}
+.regle i{position:absolute;right:0;height:1.500px;width:12px;background:var(--encre);opacity:.5}.regle i.g{width:26px;opacity:.9}
+.cache{position:absolute;right:-12px;top:-5vh;height:10vh;width:1px}
+@media(max-width:700px){.camp{width:calc(100vw - 36px)}.camp h1,.camp h2,.camp p,.vote button{text-shadow:0 1px 26px rgba(29,6,18,.55)}.camp p{text-shadow:0 0 5px rgba(29,6,18,.6),0 0 22px rgba(29,6,18,.85)}
+.camp h1{font-size:17vw}.camp h2{font-size:16vw}.camp p{max-width:14.500em}.camp video{width:calc(100vw - 36px)}.vote button{font-size:22vw}.ombre{background:linear-gradient(rgba(22,4,14,.6),transparent 62%)}.alti{top:auto;bottom:9vh}.regle{display:none}.alti b{font-size:38px;right:0}}
+.fixe .paroi,.fixe .nuage,.fixe .flocons,.fixe .alti,.fixe .corde,.fixe .lampe{display:none}/* version fixe : un ecran par etape, chacun sur son morceau de paroi, du camp au sommet */
+.fixe .scene{background:#5c0e22}.fixe .mots{position:relative;transform:none!important}.fixe .camp{position:relative!important;top:auto!important;left:0!important;width:100%!important;max-width:none!important;min-height:100vh;padding:14vh 3.2vw;background:#5c0e22 center/cover no-repeat}
+.fixe .camp:nth-child(1){background-image:url(img/cordee/cordee-3.webp)}.fixe .camp:nth-child(2),.fixe .camp:nth-child(3){background-image:url(img/cordee/cordee-2.webp)}.fixe .camp:nth-child(3){background-position:center top}.fixe .camp:nth-child(4),.fixe .camp:nth-child(5){background-image:url(img/cordee/cordee-1.webp)}.fixe .camp:nth-child(5){background-position:center top}.fixe .camp:nth-child(6){background-image:url(img/cordee/cordee-0.webp);background-position:center top}
+.fixe .mots{position:relative;display:flex;flex-direction:column;gap:0;padding:0;transform:none!important}.fixe .camp{position:relative;top:auto!important}
+</style></head><body>
+<main class="scene"><div class="paroi" aria-hidden="true"></div><img class="nuage" src="img/cordee/nuage-0.webp" alt=""><div class="ombre"></div>
+<div class="mots">
+<header class="camp" data-y="650"><h1>Ardan Peak</h1><p>Modelled on Harvard's Everest simulation, to practise team interviews.</p></header>
+<section class="camp" data-y="1790"><h2>Five roles</h2><p>Each holds information the others don't.</p></section>
+<section class="camp" data-y="2640"><h2>Eight days</h2><p>Read the weather, talk on the radio, vote: climb or stay.</p></section>
+<section class="camp" data-y="3440"><video muted playsinline preload="auto" src="img/cordee/cordee-geste.mp4" aria-label="A day of play: a secret brief, the radio, then the vote"></video><p>Claude plays the other four, each with their own brief and secrets.</p></section>
+<section class="camp vote" data-y="4160" aria-label="The vote"><button type="button" data-v="1">Climb</button><button type="button" data-v="0">Stay</button></section>
+<section class="camp" data-y="4900"><h2>7,650 m</h2><p>The group's decision is scored at the end.</p></section>
+</div>
+<img class="nuage" src="img/cordee/nuage-1.webp" alt=""><img class="nuage" src="img/cordee/nuage-0.webp" alt=""><div class="flocons"></div>
+<div class="alti" aria-hidden="true"><div class="regle"></div><b></b></div>
+</main>
+<a class="croix" href="../en.html#theme-jeux" aria-label="Close"><svg viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="cr" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fdfefe"/><stop offset=".3" stop-color="#8d969c"/><stop offset=".48" stop-color="#f6f8f9"/><stop offset=".62" stop-color="#6f787e"/><stop offset=".8" stop-color="#e9edef"/><stop offset="1" stop-color="#9aa3a8"/></linearGradient></defs><path d="M7.200 5.200L15 13L22.800 5.200L24.800 7.200L17 15L24.800 22.800L22.800 24.800L15 17L7.200 24.800L5.200 22.800L13 15L5.200 7.200Z" fill="url(#cr)"/></svg></a>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const FIXE=matchMedia('(prefers-reduced-motion: reduce)').matches||location.search.includes('fixe');
+if(FIXE)document.documentElement.classList.add('fixe');
+const borne=(x,a=0,b=1)=>x<a?a:x>b?b:x,mix=(a,b,t)=>a+(b-a)*t,part=(p,a,b)=>borne((p-a)/(b-a)),doux=(p,a,b)=>{const t=part(p,a,b);return t*t*(3-2*t)};
+// Une seule horloge : elle ne tourne que tant que la position change (ou qu'une page demande une image de plus).
+let W=innerWidth,H=innerHeight,pos=0,image=0,avant=0,dessine=()=>{},haltes=[0,1],trajet=null;
+const course=()=>document.documentElement.scrollHeight-innerHeight;
+const demande=()=>{if(!image&&!FIXE)image=requestAnimationFrame(battement)};
+function battement(t){image=0;const dt=Math.min(50,t-avant||16);avant=t;
+  if(trajet){const k=borne((t-trajet.t)/trajet.d),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;scrollTo(0,mix(trajet.a,trajet.b,e));if(k>=1)trajet=null}
+  const but=borne(scrollY/course()),d=but-pos;pos=Math.abs(d)<2e-5?but:pos+d*(1-Math.exp(-dt/70));
+  const encore=dessine(pos,dt);if(pos!==but||trajet||encore)demande();else avant=0}
+function aller(p,d){const b=p*course();trajet={a:scrollY,b,t:performance.now(),d:d||borne(Math.abs(b-scrollY)/H*330,600,2200)};demande()}
+addEventListener('scroll',demande,{passive:true});
+for(const e of['wheel','touchstart'])addEventListener(e,()=>{trajet=null},{passive:true});
+let but=null;
+addEventListener('keydown',e=>{if(e.key==='Escape'){location.href=$('.croix').href;return}if(FIXE||e.ctrlKey||e.metaKey||e.altKey)return;
+  const s={ArrowDown:1,ArrowRight:1,PageDown:1,' ':1,ArrowUp:-1,ArrowLeft:-1,PageUp:-1}[e.key];if(!s&&e.key!=='Home'&&e.key!=='End')return;if(e.key===' '&&e.target.closest('button,a'))return;e.preventDefault();
+  const ici=trajet&&but!==null?but:scrollY/course(),suite=e.key==='Home'?0:e.key==='End'?1:s>0?haltes.find(h=>h>ici+.004):haltes.findLast(h=>h<ici-.004);
+  if(suite!==undefined)aller(but=suite);else if(s>0&&pos>.995)ranger()});
+// Au bout, un geste de plus dans le meme sens range la page et rend le menu. L'elan du defilement ne compte pas : il faut s'etre arrete.
+let tire_=0,range=false,moletteT=0,arrive=false,relache=0;const scene=$('.scene'),croixEl=$('.croix');
+function reculer(d){scene.style.transition=d?`transform ${d}ms cubic-bezier(.2,.8,.2,1),opacity ${d}ms`:'none';scene.style.transform=tire_?`scale(${1-.16*tire_})`:'';scene.style.borderRadius='';croixEl.style.opacity=tire_>.02?mix(.4,1,tire_):''}
+function ranger(){if(range)return;range=true;scene.style.transition='transform .42s cubic-bezier(.5,0,.8,.4),opacity .42s ease-in';scene.style.transform='scale(.3)';scene.style.opacity=0;setTimeout(()=>{location.href=croixEl.href},430)}
+addEventListener('pageshow',e=>{if(e.persisted){range=false;tire_=0;scene.style.opacity='';reculer(0)}});
+function pousser(v){if(FIXE||range)return;tire_=borne(tire_+v);if(tire_>=1)return ranger();reculer(120);clearTimeout(relache);relache=setTimeout(()=>{tire_=0;reculer(380)},750)}
+const auBout=()=>pos>.9995&&scrollY>=course()-2;
+addEventListener('wheel',e=>{const t=e.timeStamp,pause=t-moletteT;moletteT=t;if(!auBout()){arrive=false;return}if(e.deltaY<=0){arrive=false;return}if(!arrive){if(pause<240)return;arrive=true}pousser(Math.min(e.deltaY*(e.deltaMode?30:1),120)/400)},{passive:true});
+let doigtY=null;addEventListener('touchstart',e=>{doigtY=auBout()?e.touches[0].clientY:null},{passive:true});addEventListener('touchmove',e=>{if(doigtY===null)return;const y=e.touches[0].clientY,d=doigtY-y;doigtY=y;pousser(d/(H*.32))},{passive:true});
+const cr=$('.croix');if(matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{const d=Math.hypot(e.clientX-innerWidth+32,e.clientY-32);cr.style.opacity=d<150?mix(1,.14,borne((d-30)/120)):''},{passive:true});
+// Fenêtre de visibilité d'un texte : entre en [a, a+m], sort en [b-m, b] ; m en fraction du parcours.
+function voir(el,p,a,b,m=.02,dy=40){if(FIXE)return 0;const e=a<=0?1:doux(p,a,a+m),s=b>=1?0:doux(p,b-m,b),o=e*(1-s);if(el._o===o&&o===0)return 0;el._o=o;el.style.opacity=o;el.style.visibility=o>.002?'visible':'hidden';el.style.transform=`translate3d(0,${((1-e)*dy-s*dy).toFixed(1)}px,0)`;return o}
+let largeur=0;function tailler(f){const g=()=>{if(innerWidth===largeur&&matchMedia('(hover:none)').matches&&Math.abs(innerHeight-H)<140)return;largeur=W=innerWidth;H=FIXE?innerHeight:$('.scene').clientHeight||innerHeight;f();if(FIXE)dessine(pos,16);else{pos=borne(scrollY/course());demande()}};addEventListener('resize',g);g()}
+const paroi=$('.paroi'),mots=$('.mots'),camps=$$('.camp'),alti=$('.alti b'),regle=$('.regle'),film=$('video'),nuages=$$('.nuage'),flocons=$('.flocons');
+const mob=innerWidth<700,BAS=150,HAUT=5400; // la paroi est decrite en pixels d'image, y vers le haut
+if(!FIXE)paroi.innerHTML=[0,1,2,3].map(k=>`<img src="img/cordee/cordee-${k}${mob?'-m':''}.webp" alt="" style="top:${k*1312.5}px" decoding="${k===3?'sync':'async'}">`).join('')+'<div class="corde"></div>'.repeat(4)+'<div class="lampe"></div>'.repeat(5);
+const lampes=$$('.lampe'),cordes=$$('.corde');
+window.pret=Promise.all($$('.paroi>img').map(i=>i.decode()));
+const VOIE=[[330,1150],[620,1090],[1000,1050],[1400,1130],[1745,1085],[2300,985],[2740,1050],[3200,965],[3568,1015],[3900,1040],[4230,985],[4600,962],[4976,932]];
+const voie=y=>{y=borne(y,VOIE[0][0],VOIE.at(-1)[0]);let i=VOIE.findIndex(v=>v[0]>=y);i=Math.max(1,i);const a=VOIE[i-1],b=VOIE[i],t=(y-a[0])/(b[0]-a[0]);return mix(a[1],b[1],t*t*(3-2*t))+9*Math.sin(y/37)};
+const altitude=y=>borne(4900+(y-420)/4556*2750,4900,7650);
+let sc=1,yMin=0,yMax=0,temps=-1;
+dessine=p=>{if(FIXE)return;
+  const vue=mix(yMin,yMax,p),bas=vue-H/2/sc; // hauteur d'image au centre de l'ecran
+  const tete=mix(420,4976,p<.985?p/.985:1),x=voie(vue);
+  const X=mob?-(x*sc-W*.66):-(1600*sc-W)*(.5+.5*Math.sin(p*7));
+  paroi.style.transform=`translate3d(${X.toFixed(1)}px,${(H-(HAUT-BAS)*sc+(bas-BAS)*sc).toFixed(1)}px,0) scale(${sc})`;
+  mots.style.transform=`translate3d(0,${(bas*sc).toFixed(1)}px,0)`;
+  let av=null;for(let k=0;k<5;k++){const y=tete-k*mix(62,34,doux(p,.9,1)),vx=voie(y)+(k%2?7:-5),vy=HAUT-y;lampes[k].style.transform=`translate3d(${vx.toFixed(1)}px,${vy.toFixed(1)}px,0) scale(${((k?.62:.95)*(mob?1.15:1)).toFixed(2)})`;lampes[k].style.opacity=mix(.62,1,doux(p,.25,.7));
+    if(av){const dx=vx-av[0],dy=vy-av[1];cordes[k-1].style.transform=`translate3d(${av[0].toFixed(1)}px,${av[1].toFixed(1)}px,0) rotate(${Math.atan2(dy,dx).toFixed(4)}rad) scaleX(${(Math.hypot(dx,dy)/100).toFixed(4)})`}av=[vx,vy]}
+  const m=Math.round(altitude(tete)/10)*10;alti.textContent=String(m).replace(/(\d)(\d{3})$/,'$1,$2')+' m';alti.style.opacity=1-doux(p,mob?.86:.93,mob?.9:.985);regle.style.opacity=1-doux(p,.93,.985);
+  regle.style.transform=`translate3d(0,${((m-4900)*.62).toFixed(1)}px,0)`;
+  // nuages : ils passent plus vite que la paroi, on les traverse
+  [[.27,1.5,-.32],[.47,2.2,-.12],[.785,1.9,-.3]].forEach(([q,v,dx],i)=>{const y=H*.5+(p-q)*(yMax-yMin)*sc*v;const on=y>-700&&y<H+700;nuages[i].style.visibility=on?'visible':'hidden';if(on){nuages[i].style.transform=`translate3d(${(dx*W+(p-q)*W*.8).toFixed(1)}px,${(y-W*.3).toFixed(1)}px,0)`;nuages[i].style.opacity=[.85,.95,.6][i]}});
+  const n=doux(p,.42,.7);flocons.style.opacity=n*.9;flocons.style.transform=`translate3d(${(-Math.sin(p*9)*60-60).toFixed(1)}px,${((p*9000)%900).toFixed(1)}px,0)`;
+  const f=part(p,HF[3]-.13,HF[3]+.09),d=film.duration;if(d&&Math.abs(f-temps)>.01&&!film.seeking){temps=f;film.currentTime=f*(d-.05)}
+};
+film.addEventListener('loadeddata',()=>demande());film.addEventListener('seeked',()=>demande());
+let HF=[];
+tailler(()=>{sc=Math.max(W*1.07/1600,H*.00107);yMin=BAS+H/2/sc;yMax=4976-H*.02/sc;if(HAUT-yMax<H/2/sc)yMax=HAUT-H/2/sc;
+  const pas=(yMax-yMin)/(camps.length-1);// les haltes se repartissent sur la montee, les textes s'y placent
+  HF=camps.map(c=>borne((+c.dataset.y-yMin)/(yMax-yMin)));HF[0]=0;HF[5]=1;haltes=HF;
+  camps.forEach((c,i)=>{const h=c.offsetHeight,y=mix(yMin,yMax,HF[i]);const place=i===0?H*.12:i===5?(mob?H*.12:H*.5-h/2):(H-h)*(mob?.3:.5);const b=(y-H/2/sc)*sc;if(!FIXE)c.style.top=(place-b)+'px'});
+  regle.innerHTML=Array.from({length:35},(_,i)=>`<i class="${i%5?'':'g'}" style="top:${-(i-2)*62+0}px;transform:translateX(0)"></i>`).join('')});
+$$('.vote button').forEach(b=>b.onclick=()=>aller(b.dataset.v==='1'?1:HF[3],2200));
+</script></body></html>

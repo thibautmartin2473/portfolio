@@ -1,0 +1,135 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>DataCase</title>
+<style>
+@font-face{font-family:Archivo;src:url(../polices/archivo-latin.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:block}
+*{box-sizing:border-box;margin:0}
+html{background:var(--nuit);color:var(--encre);font:430 17px/1.4 Archivo,Arial,sans-serif;-webkit-text-size-adjust:100%;scrollbar-width:none;overscroll-behavior:none}
+html::-webkit-scrollbar{display:none}
+body{height:var(--long);overflow-x:clip}
+.scene{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;contain:strict}
+.scene>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+h1,h2,.geant{font-weight:430;font-stretch:122%;letter-spacing:-.05em;line-height:.95;text-wrap:balance}
+.t{position:absolute;opacity:0;visibility:hidden;will-change:transform,opacity}
+.croix{position:fixed;right:10px;top:10px;z-index:50;width:44px;height:44px;display:grid;place-items:center;opacity:.14;transition:opacity .2s;outline-offset:-4px}
+.croix svg{width:30px;height:30px;display:block}
+.croix:focus-visible{opacity:1!important}
+@media(hover:none){.croix{opacity:.5}}
+:focus-visible{outline:2px solid currentColor;outline-offset:6px}
+.lecteur{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.fixe body{height:auto}.fixe .scene{position:relative;height:auto;min-height:100vh;contain:none;overflow:clip}
+.fixe .t{position:relative;opacity:1;visibility:visible;transform:none!important;inset:auto;left:auto;right:auto;top:auto;bottom:auto}
+.credit{position:absolute;right:14px;bottom:10px;z-index:30;font:430 11px/1.2 Archivo,Arial,sans-serif;letter-spacing:0;opacity:0;pointer-events:none;color:#fff;text-shadow:0 0 4px #000,0 0 10px #000}
+.fixe .credit{position:relative;right:auto;bottom:auto;opacity:.8;padding:0 3.2vw 14px}
+:root{--nuit:#06130f;--encre:#e9f6dc;--papier:#e3efdd;--long:1500vh}
+.cadre{position:absolute;inset:0;transform-origin:0 0;visibility:hidden;will-change:transform;overflow:hidden;background:var(--papier);color:#06281d;contain:strict}
+.une{left:clamp(18px,3.2vw,56px);top:clamp(64px,11vh,120px);max-width:min(900px,78vw)}
+.une h1{font-size:clamp(56px,10.4vw,176px)}
+.une p{font-size:clamp(19px,1.75vw,29px);line-height:1.25;letter-spacing:-.02em;max-width:22em;margin-top:.9em}
+.masse{left:clamp(18px,3.2vw,56px);bottom:clamp(40px,8vh,84px);max-width:88vw}
+.masse{text-shadow:0 0 30px #06130f}.masse b{display:block;font:430 clamp(110px,21vw,350px)/.8 Archivo;font-stretch:122%;letter-spacing:-.07em;margin-left:-.05em}
+.masse span{display:block;font-size:clamp(24px,3vw,50px);letter-spacing:-.035em;margin-top:.55em}
+.cas h2{position:absolute;left:clamp(18px,3.2vw,56px);bottom:clamp(40px,8vh,84px);font-size:clamp(50px,9.6vw,164px);max-width:7.2em;text-wrap:initial}
+.cas p{position:absolute;left:clamp(18px,3.2vw,56px);top:clamp(64px,9vh,96px);font-size:clamp(19px,1.75vw,29px);line-height:1.25;letter-spacing:-.02em;max-width:17em}
+.note{background:#d3e5cc}
+.note i{position:absolute;top:0;bottom:0;width:25.05%;background:linear-gradient(172deg,#0b3c2d 0%,#1c7352 46%,#58a878 78%,#cdeaa9 118%)}
+.note i:nth-of-type(2){background:linear-gradient(176deg,#0f4635 0%,#23805d 42%,#7cc08a 84%,#ddf0b4 112%)}
+.note i:nth-of-type(3){background:linear-gradient(170deg,#0a3528 0%,#1c7352 52%,#6db27f 90%,#ddf0b4 120%)}
+.note i:nth-of-type(4){background:linear-gradient(178deg,#124e3b 0%,#2a8262 38%,#8ccb93 80%,#e8f7c2 108%)}
+.note b{position:absolute;left:.02em;bottom:-.03em;font:430 clamp(200px,39vw,680px)/.8 Archivo;font-stretch:125%;letter-spacing:-.09em;color:#f1fadf}
+.note.court b{font-size:clamp(150px,33.500vw,580px)}
+.note p{position:absolute;font-size:clamp(20px,2.3vw,38px);line-height:1.12;letter-spacing:-.03em;color:#06281d}
+.grain{position:absolute;inset:0;background:var(--g) 0 0/256px;opacity:.16;pointer-events:none}
+.fond{background:var(--nuit)}
+.sortie{left:clamp(18px,3.2vw,56px);top:clamp(64px,10vh,110px);max-width:min(860px,80vw)}
+.sortie h2{font-size:clamp(38px,5.1vw,88px)}
+.sortie p{font-size:clamp(18px,1.6vw,26px);line-height:1.3;letter-spacing:-.02em;margin-top:1em;max-width:23em}
+@media(max-width:700px){.une{top:9vh}.une h1{font-size:17.500vw}.une p{max-width:15em}.masse b{font-size:47vw}.masse{bottom:9vh}.sortie{top:9vh}.cas h2{font-size:16vw;bottom:11vh}.note b{font-size:58vw;bottom:6vh}.note.court b{font-size:32vw}.note p{bottom:auto!important;top:45%}.sortie p{max-width:16em}}
+.fixe .scene>canvas{position:absolute;height:100vh}.fixe .une{margin:11vh 0 0 3.2vw;min-height:89vh}.fixe .masse,.fixe .sortie{margin:8vh 3.2vw}
+.fixe .cadre{position:relative;visibility:visible;height:70vh;transform:none!important}.fixe .note{height:44vh}.fixe .note b{font-size:36vh}
+</style></head><body>
+<main class="scene"><canvas aria-hidden="true"></canvas>
+<header class="t une"><h1>DataCase</h1><p>Consulting interview prep, together, on a shared AI-connected database.</p></header>
+<p class="t masse"><b>181</b><span>cases to play</span></p>
+<section class="cadre cas"><p>It suggests a case neither you nor your partner has done.</p><h2>Industrial, margin down</h2></section>
+<div id="notes"></div><div class="cadre fond"></div>
+<section class="t sortie"><h2>A private, AI-connected drive holding everyone's results.</h2><p>Four months of collected data: conversations, interview feedback and dozens of cross-checked sources.</p></section>
+<p class="credit">Photo: Connell Shandler</p>
+</main>
+<a class="croix" href="../en.html#theme-conseil" aria-label="Close"><svg viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="cr" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fdfefe"/><stop offset=".3" stop-color="#8d969c"/><stop offset=".48" stop-color="#f6f8f9"/><stop offset=".62" stop-color="#6f787e"/><stop offset=".8" stop-color="#e9edef"/><stop offset="1" stop-color="#9aa3a8"/></linearGradient></defs><path d="M7.200 5.200L15 13L22.800 5.200L24.800 7.200L17 15L24.800 22.800L22.800 24.800L15 17L7.200 24.800L5.200 22.800L13 15L5.200 7.200Z" fill="url(#cr)"/></svg></a>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const FIXE=matchMedia('(prefers-reduced-motion: reduce)').matches||location.search.includes('fixe');
+if(FIXE)document.documentElement.classList.add('fixe');
+const borne=(x,a=0,b=1)=>x<a?a:x>b?b:x,mix=(a,b,t)=>a+(b-a)*t,part=(p,a,b)=>borne((p-a)/(b-a)),doux=(p,a,b)=>{const t=part(p,a,b);return t*t*(3-2*t)};
+// Une seule horloge : elle ne tourne que tant que la position change (ou qu'une page demande une image de plus).
+let W=innerWidth,H=innerHeight,pos=0,image=0,avant=0,dessine=()=>{},haltes=[0,1],trajet=null;
+const course=()=>document.documentElement.scrollHeight-innerHeight;
+const demande=()=>{if(!image&&!FIXE)image=requestAnimationFrame(battement)};
+function battement(t){image=0;const dt=Math.min(50,t-avant||16);avant=t;
+  if(trajet){const k=borne((t-trajet.t)/trajet.d),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;scrollTo(0,mix(trajet.a,trajet.b,e));if(k>=1)trajet=null}
+  const but=borne(scrollY/course()),d=but-pos;pos=Math.abs(d)<2e-5?but:pos+d*(1-Math.exp(-dt/70));
+  const encore=dessine(pos,dt);if(pos!==but||trajet||encore)demande();else avant=0}
+function aller(p,d){const b=p*course();trajet={a:scrollY,b,t:performance.now(),d:d||borne(Math.abs(b-scrollY)/H*330,600,2200)};demande()}
+addEventListener('scroll',demande,{passive:true});
+for(const e of['wheel','touchstart'])addEventListener(e,()=>{trajet=null},{passive:true});
+let but=null;
+addEventListener('keydown',e=>{if(e.key==='Escape'){location.href=$('.croix').href;return}if(FIXE||e.ctrlKey||e.metaKey||e.altKey)return;
+  const s={ArrowDown:1,ArrowRight:1,PageDown:1,' ':1,ArrowUp:-1,ArrowLeft:-1,PageUp:-1}[e.key];if(!s&&e.key!=='Home'&&e.key!=='End')return;if(e.key===' '&&e.target.closest('button,a'))return;e.preventDefault();
+  const ici=trajet&&but!==null?but:scrollY/course(),suite=e.key==='Home'?0:e.key==='End'?1:s>0?haltes.find(h=>h>ici+.004):haltes.findLast(h=>h<ici-.004);
+  if(suite!==undefined)aller(but=suite);else if(s>0&&pos>.995)ranger()});
+// Au bout, un geste de plus dans le meme sens range la page et rend le menu. L'elan du defilement ne compte pas : il faut s'etre arrete.
+let tire_=0,range=false,moletteT=0,arrive=false,relache=0;const scene=$('.scene'),croixEl=$('.croix');
+function reculer(d){scene.style.transition=d?`transform ${d}ms cubic-bezier(.2,.8,.2,1),opacity ${d}ms`:'none';scene.style.transform=tire_?`scale(${1-.16*tire_})`:'';scene.style.borderRadius='';croixEl.style.opacity=tire_>.02?mix(.4,1,tire_):''}
+function ranger(){if(range)return;range=true;scene.style.transition='transform .42s cubic-bezier(.5,0,.8,.4),opacity .42s ease-in';scene.style.transform='scale(.3)';scene.style.opacity=0;setTimeout(()=>{location.href=croixEl.href},430)}
+addEventListener('pageshow',e=>{if(e.persisted){range=false;tire_=0;scene.style.opacity='';reculer(0)}});
+function pousser(v){if(FIXE||range)return;tire_=borne(tire_+v);if(tire_>=1)return ranger();reculer(120);clearTimeout(relache);relache=setTimeout(()=>{tire_=0;reculer(380)},750)}
+const auBout=()=>pos>.9995&&scrollY>=course()-2;
+addEventListener('wheel',e=>{const t=e.timeStamp,pause=t-moletteT;moletteT=t;if(!auBout()){arrive=false;return}if(e.deltaY<=0){arrive=false;return}if(!arrive){if(pause<240)return;arrive=true}pousser(Math.min(e.deltaY*(e.deltaMode?30:1),120)/400)},{passive:true});
+let doigtY=null;addEventListener('touchstart',e=>{doigtY=auBout()?e.touches[0].clientY:null},{passive:true});addEventListener('touchmove',e=>{if(doigtY===null)return;const y=e.touches[0].clientY,d=doigtY-y;doigtY=y;pousser(d/(H*.32))},{passive:true});
+const cr=$('.croix');if(matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{const d=Math.hypot(e.clientX-innerWidth+32,e.clientY-32);cr.style.opacity=d<150?mix(1,.14,borne((d-30)/120)):''},{passive:true});
+// Fenêtre de visibilité d'un texte : entre en [a, a+m], sort en [b-m, b] ; m en fraction du parcours.
+function voir(el,p,a,b,m=.02,dy=40){if(FIXE)return 0;const e=a<=0?1:doux(p,a,a+m),s=b>=1?0:doux(p,b-m,b),o=e*(1-s);if(el._o===o&&o===0)return 0;el._o=o;el.style.opacity=o;el.style.visibility=o>.002?'visible':'hidden';el.style.transform=`translate3d(0,${((1-e)*dy-s*dy).toFixed(1)}px,0)`;return o}
+let largeur=0;function tailler(f){const g=()=>{if(innerWidth===largeur&&matchMedia('(hover:none)').matches&&Math.abs(innerHeight-H)<140)return;largeur=W=innerWidth;H=FIXE?innerHeight:$('.scene').clientHeight||innerHeight;f();if(FIXE)dessine(pos,16);else{pos=borne(scrollY/course());demande()}};addEventListener('resize',g);g()}
+// Notes et courbe : celles de la visite (medias/datacase.svg), un exemple.
+const NOTES=[['A1',4,'<p style="right:4%;bottom:7%;max-width:9em;text-align:right">19 points tracked, criterion by criterion</p>',.56,.13],['A2',3,'',.78,.2],['B1',4,'',.55,.16],['B2',3,'',.79,.46],['C1',2,'<p style="left:54%;bottom:7%;max-width:11em">The next session targets your weakest points.</p>',.66,.2],['D1',3,'',.8,.14],['E1',4,'',.57,.3],['F2',3,'<p style="right:4%;bottom:7%;max-width:5.500em;text-align:right">Sample scores</p>',.8,.2]];
+const COURBE=[0,6,14,23,31,40,48,56],R=1/9;
+{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),d=x.createImageData(256,256);let s=7;for(let i=0;i<d.data.length;i+=4){s=(s*16807)%2147483647;const v=s&255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=v>127?(v-127)*1.4:(127-v)*1.4}x.putImageData(d,0,0);document.documentElement.style.setProperty('--g',`url(${c.toDataURL()})`)}
+$('#notes').outerHTML=NOTES.map(([c,n,t])=>`<section class="cadre note${n<3?' court':''}" aria-label="${c}, ${n} of 4">${[0,1,2,3].slice(0,n).map(i=>`<i style="left:${i*25}%"></i>`).join('')}<b aria-hidden="true">${c}</b>${t}<div class="grain"></div></section>`).join('');
+const cadres=$$('.cadre'),ORI=[[.72,.17],...NOTES.map(n=>[n[3],n[4]])];
+const cv=$('canvas'),x=cv.getContext('2d',{alpha:false}),une=$('.une'),masse=$('.masse'),sortie=$('.sortie'),credit=$('.credit');
+const NC=14,NL=13,CIBLE=[8,7];let g=9;const alea=()=>(g=(g*48271)%2147483647)/2147483647;
+const cartes=[];for(let l=0;l<NL;l++)for(let c=0;c<NC;c++){if(l===NL-1&&c===NC-1)continue;const cible=c===CIBLE[0]&&l===CIBLE[1];cartes.push({c,l,cible,z:cible?4:(alea()<.58?1.15+alea()*2.7:4.3+Math.pow(alea(),1.5)*7),n:cartes.length+1,h:0})}
+for(const k of cartes){const v=k.c/(NC-1)*(COURBE.length-1),i=Math.min(COURBE.length-2,v|0),h=mix(COURBE[i],COURBE[i+1],v-i)/56*(NL-2);k.clair=NL-1-k.l<h;k.bord=borne(h-(NL-1-k.l))}
+cartes.sort((a,b)=>b.z-a.z);
+let mur=new Image,clair=new Image,ok=false,dpr=1;const mob=innerWidth<700,LUM=mob?'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000110000000000001100000000100000101000001001001010000010110001100000000100010000000010000000':'00000000000000000000000000000000000000000000000000000000000000000010000000000010101000000000101010000000000000000000000010000100000000110100000000001001100000000000000000000000000000';mur.src=`img/datacase/datacase-mur${mob?'-m':''}.webp`;clair.src=`img/datacase/datacase-mur${mob?'-m':''}-clair.webp`;
+window.pret=Promise.all([mur.decode(),clair.decode()]).then(()=>Promise.all([createImageBitmap(mur),createImageBitmap(clair)])).then(b=>{[mur,clair]=b;ok=true;demande();if(FIXE)dessine(0,16)});
+const ZN=cadres.length-1; // profondeur du dernier cadre (le noir)
+const T0=.3,T1=.84;       // chute dans la masse, puis traversée des cadres, puis remontée
+haltes=[0,.12,...Array.from({length:ZN},(_,i)=>T0+(T1-T0)*(i+.32)/ZN),1];
+function peindre(e,retour){ // e : agrandissement de la carte visée
+  x.setTransform(dpr,0,0,dpr,0,0);x.fillStyle='#06130f';x.fillRect(0,0,W,H);if(!ok)return;
+  const c=4*(1-1/e),tw=W/NC,th=H/NL,sw=mur.width/NC,sh=mur.height/NL,tx=(CIBLE[0]+.5)*tw-W/2,ty=(CIBLE[1]+.5)*th-H/2,lat=part(c,0,3.4);
+  for(const k of cartes){const d=k.z-c;if(d<.09)continue;const s=k.z/d;if(k.cible&&!retour&&e>1.6)continue;
+    let px=(k.c+.5)*tw-W/2,py=(k.l+.5)*th-H/2;const ecart=k.cible?0:(s-1)*.1,a=borne((s-9)/-4);if(a<=0)continue;
+    px=(px*k.z-tx*4*lat)/d;py=(py*k.z-ty*4*lat)/d;const r=Math.hypot(px,py)+1;px+=px/r*ecart*W*.35;py+=py/r*ecart*W*.35;
+    const w=tw*s*.965,h=th*s*.955;if(px-w/2>W/2||px+w/2<-W/2||py-h/2>H/2||py+h/2<-H/2)continue;
+    x.globalAlpha=a;const X=px+W/2-w/2,Y=py+H/2-h/2;if(!(retour>=1&&k.clair))x.drawImage(mur,k.c*sw+1,k.l*sh+1,sw-2,sh-2,X,Y,w,h);
+    if(retour&&k.clair){x.globalAlpha=a*retour;x.drawImage(clair,k.c*sw+1,k.l*sh+1,sw-2,sh-2,X,Y,w,h)}
+    if(w>120){x.globalAlpha=a*borne((w-120)/120);x.fillStyle=LUM[k.l*NC+k.c]==='1'?'#0b3c2d':'#e9f6dc';x.font=`430 ${w*.17}px Archivo`;x.fillText(k.n,X+w*.07,Y+w*.2)}}
+  x.globalAlpha=1}
+let cout=0;const palier=z=>{const i=Math.floor(z),f=z-i;return i+doux(f,.42,1)*.985+f*.015};
+dessine=p=>{
+  const chute=part(p,0,T0),e=Math.exp(Math.log(NC*1.04)*(chute*.55+.45*Math.pow(chute,2.2))),z=part(p,T0,T1)*ZN,zp=z>=ZN?ZN:palier(z);
+  const re=part(p,T1,.97),rem=Math.exp(Math.log(NC)*Math.pow(1-re,1.6));
+  if(p<T0||p>=T1){const t=performance.now();peindre(p<T0?e:rem,p<T0?0:doux(re,.55,1)||.0001);cout=cout*.7+(performance.now()-t)*.3;
+    // machine lente : on baisse la definition du mur plutot que la cadence
+    if(cout>11&&dpr>.62){dpr=Math.max(.6,dpr*.75);cv.width=W*dpr;cv.height=H*dpr;cout=5;peindre(p<T0?e:rem,p<T0?0:doux(re,.55,1)||.0001)}}
+  const cu=voir(une,p,-1,.075,.035,60);voir(masse,p,.085,.2,.03,60);const cs=voir(sortie,p,.93,2,.04,40);if(!FIXE)credit.style.opacity=Math.max(cu,cs)*.75;
+  for(let k=0;k<cadres.length;k++){const el=cadres[k];let ex,X,Y,on=true,ey;
+    if(p<T0){if(k||e<=1.6){on=false}else{const lat=part(4*(1-1/e),0,3.4),tw=W/NC*e*.965,th=H/NL*e*.955,cx=((CIBLE[0]+.5)*W/NC-W/2)*(1-lat)*e,cy=((CIBLE[1]+.5)*H/NL-H/2)*(1-lat)*e;ex=tw/W;ey=th/H;const f=part(p,T0*.9,T0);ex=mix(ex,1,f);ey=mix(ey,1,f);X=cx+W/2-W*ex/2;Y=cy+H/2-H*ey/2}}
+    else if(p>=T1)on=false;
+    else{const i=Math.floor(zp),t=zp-i;if(k<i||k>i+2)on=false;else{const o=ORI[Math.min(i,ORI.length-1)],v=Math.pow(R,t),ox=o[0]*(1-v)/(1-R),oy=o[1]*(1-v)/(1-R);let px=0,py=0,s=1;for(let j=i;j<k;j++){const q=ORI[Math.min(j,ORI.length-1)];px+=q[0]*s;py+=q[1]*s;s*=R}ex=ey=s/v;X=(px-ox)/v*W;Y=(py-oy)/v*H}}
+    el.style.visibility=on?'visible':'hidden';if(on)el.style.transform=`translate3d(${X.toFixed(2)}px,${Y.toFixed(2)}px,0) scale(${ex.toFixed(5)},${ey.toFixed(5)})`}
+};
+tailler(()=>{dpr=Math.min(devicePixelRatio||1,1.5);cv.width=W*dpr;cv.height=H*dpr});
+if(FIXE)$$('.t').forEach(e=>e.style.opacity=1);
+</script></body></html>

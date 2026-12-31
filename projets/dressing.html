@@ -1,0 +1,117 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Dressing</title>
+<style>
+@font-face{font-family:Archivo;src:url(../polices/archivo-latin.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:block}
+*{box-sizing:border-box;margin:0}
+html{background:var(--nuit);color:var(--encre);font:430 17px/1.4 Archivo,Arial,sans-serif;-webkit-text-size-adjust:100%;scrollbar-width:none;overscroll-behavior:none}
+html::-webkit-scrollbar{display:none}
+body{height:var(--long);overflow-x:clip}
+.scene{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;contain:strict}
+.scene>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+h1,h2,.geant{font-weight:430;font-stretch:122%;letter-spacing:-.05em;line-height:.95;text-wrap:balance}
+.t{position:absolute;opacity:0;visibility:hidden;will-change:transform,opacity}
+.croix{position:fixed;right:10px;top:10px;z-index:50;width:44px;height:44px;display:grid;place-items:center;opacity:.14;transition:opacity .2s;outline-offset:-4px}
+.croix svg{width:30px;height:30px;display:block}
+.croix:focus-visible{opacity:1!important}
+@media(hover:none){.croix{opacity:.5}}
+:focus-visible{outline:2px solid currentColor;outline-offset:6px}
+.lecteur{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.fixe body{height:auto}.fixe .scene{position:relative;height:auto;min-height:100vh;contain:none;overflow:clip}
+.fixe .t{position:relative;opacity:1;visibility:visible;transform:none!important;inset:auto;left:auto;right:auto;top:auto;bottom:auto}
+.credit{position:absolute;right:14px;bottom:10px;z-index:30;font:430 11px/1.2 Archivo,Arial,sans-serif;letter-spacing:0;opacity:0;pointer-events:none;color:#fff;text-shadow:0 0 4px #000,0 0 10px #000}
+.fixe .credit{position:relative;right:auto;bottom:auto;opacity:.8;padding:0 3.2vw 14px}
+:root{--nuit:#020b0d;--encre:#d9f0e8;--long:950vh}
+.scene{background:radial-gradient(90% 80% at 50% 38%,#0f6a70,#063036 62%,#041a1c)}
+.penderie{position:absolute;inset:0;perspective:1500px;perspective-origin:50% 40%}
+.piece{position:absolute;left:50%;top:-3.500vh;height:86vh;width:auto;transform-origin:50% 1.500%;will-change:transform}
+.piece.long{height:101vh}
+.matiere{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;visibility:hidden;will-change:transform,opacity}
+.veille{position:absolute;left:0;right:0;top:50%;text-align:center;font-size:21.200vw;letter-spacing:-.07em;line-height:.8;margin-top:-.42em;white-space:nowrap;color:#e6fff7;opacity:0;will-change:opacity}
+/* un fond sombre sous les phrases, pour rester lisible sur un vetement clair */
+.pied{position:absolute;inset:auto 0 0;height:52%;background:linear-gradient(transparent,rgba(2,11,13,.72) 62%,rgba(2,11,13,.86));opacity:0;pointer-events:none}.fixe .pied{display:none}
+.obscur{position:absolute;left:0;top:0;width:320vmax;height:320vmax;margin:-160vmax 0 0 -160vmax;max-width:none;will-change:transform;pointer-events:none;box-shadow:0 0 0 300vmax rgba(2,11,13,0.949)}
+.grain{position:absolute;inset:0;background:url(img/dressing/grain.png);opacity:.17;pointer-events:none}
+.t{pointer-events:none}
+.nom{left:clamp(18px,3.2vw,56px);bottom:clamp(36px,7vh,72px);margin:0;font-size:clamp(60px,12vw,206px);letter-spacing:-.06em}
+.dit{left:clamp(18px,3.2vw,56px);bottom:clamp(40px,8vh,84px);max-width:min(12.500em,88vw);font-size:clamp(34px,5vw,86px)}
+.compte{right:clamp(18px,3.2vw,56px);bottom:clamp(40px,8vh,84px);text-align:right}
+.compte b{display:block;font:430 clamp(130px,25vw,430px)/.78 Archivo;font-stretch:122%;letter-spacing:-.075em}
+.compte span{display:block;font-size:clamp(22px,2.6vw,44px);letter-spacing:-.035em;margin-top:.8em}
+.pause{left:0;right:0;bottom:clamp(60px,12vh,120px);text-align:center;font-size:clamp(20px,2vw,33px);line-height:1.25;letter-spacing:-.025em;padding:0 24px}
+@media(max-width:700px){.piece{height:66vh}.piece.long{height:80vh}.nom{font-size:19.500vw;bottom:9vh}.dit{bottom:10vh;font-size:10.500vw}.compte{bottom:10vh}.veille{font-size:21.500vw}}
+.fixe .scene{display:flex;flex-direction:column}.fixe .nom{order:0}.fixe .penderie{order:1;position:relative;inset:auto;height:78vh;display:flex;overflow:hidden;padding-top:3vh}.fixe .piece{position:relative;left:auto;top:auto;flex:none;height:62vh;margin-right:-15vh}.fixe .piece.long{height:73vh}.fixe .dit{order:2}.fixe .matiere{order:3;position:relative;inset:auto;width:100%;height:70vh;visibility:visible;opacity:1}.fixe .compte{order:4}.fixe .veille{order:5;position:relative;top:auto;margin:14vh 0 0;padding:0;opacity:1}.fixe .pause{order:6}.fixe .obscur,.fixe .spectre,.fixe .grain{display:none}
+.fixe .t{margin:9vh 3.2vw;text-align:left;padding:0}
+</style></head><body>
+<main class="scene">
+<div class="penderie" aria-hidden="true"></div><img class="matiere" src="img/dressing/dressing-matiere.webp" alt="">
+<h2 class="veille">Stand-by</h2>
+<img class="obscur" src="img/dressing/dressing-nuit.webp" alt=""><h2 class="veille spectre" aria-hidden="true">Stand-by</h2><div class="pied"></div><div class="grain"></div>
+<h1 class="t nom">Dressing</h1>
+<p class="t dit geant">Quelles tenues je peux faire avec les vêtements que j'ai déjà.</p>
+<p class="t compte"><b>52</b><span>pièces photographiées</span></p>
+<p class="t compte"><b>2</b><span>tenues sur 74 faisables sans rien acheter</span></p>
+<p class="t pause">En pause, le temps de le refaire mieux.</p>
+</main>
+<a class="croix" href="../index.html#theme-quotidien" aria-label="Fermer"><svg viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="cr" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fdfefe"/><stop offset=".3" stop-color="#8d969c"/><stop offset=".48" stop-color="#f6f8f9"/><stop offset=".62" stop-color="#6f787e"/><stop offset=".8" stop-color="#e9edef"/><stop offset="1" stop-color="#9aa3a8"/></linearGradient></defs><path d="M7.200 5.200L15 13L22.800 5.200L24.800 7.200L17 15L24.800 22.800L22.800 24.800L15 17L7.200 24.800L5.200 22.800L13 15L5.200 7.200Z" fill="url(#cr)"/></svg></a>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const FIXE=matchMedia('(prefers-reduced-motion: reduce)').matches||location.search.includes('fixe');
+if(FIXE)document.documentElement.classList.add('fixe');
+const borne=(x,a=0,b=1)=>x<a?a:x>b?b:x,mix=(a,b,t)=>a+(b-a)*t,part=(p,a,b)=>borne((p-a)/(b-a)),doux=(p,a,b)=>{const t=part(p,a,b);return t*t*(3-2*t)};
+// Une seule horloge : elle ne tourne que tant que la position change (ou qu'une page demande une image de plus).
+let W=innerWidth,H=innerHeight,pos=0,image=0,avant=0,dessine=()=>{},haltes=[0,1],trajet=null;
+const course=()=>document.documentElement.scrollHeight-innerHeight;
+const demande=()=>{if(!image&&!FIXE)image=requestAnimationFrame(battement)};
+function battement(t){image=0;const dt=Math.min(50,t-avant||16);avant=t;
+  if(trajet){const k=borne((t-trajet.t)/trajet.d),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;scrollTo(0,mix(trajet.a,trajet.b,e));if(k>=1)trajet=null}
+  const but=borne(scrollY/course()),d=but-pos;pos=Math.abs(d)<2e-5?but:pos+d*(1-Math.exp(-dt/70));
+  const encore=dessine(pos,dt);if(pos!==but||trajet||encore)demande();else avant=0}
+function aller(p,d){const b=p*course();trajet={a:scrollY,b,t:performance.now(),d:d||borne(Math.abs(b-scrollY)/H*330,600,2200)};demande()}
+addEventListener('scroll',demande,{passive:true});
+for(const e of['wheel','touchstart'])addEventListener(e,()=>{trajet=null},{passive:true});
+let but=null;
+addEventListener('keydown',e=>{if(e.key==='Escape'){location.href=$('.croix').href;return}if(FIXE||e.ctrlKey||e.metaKey||e.altKey)return;
+  const s={ArrowDown:1,ArrowRight:1,PageDown:1,' ':1,ArrowUp:-1,ArrowLeft:-1,PageUp:-1}[e.key];if(!s&&e.key!=='Home'&&e.key!=='End')return;if(e.key===' '&&e.target.closest('button,a'))return;e.preventDefault();
+  const ici=trajet&&but!==null?but:scrollY/course(),suite=e.key==='Home'?0:e.key==='End'?1:s>0?haltes.find(h=>h>ici+.004):haltes.findLast(h=>h<ici-.004);
+  if(suite!==undefined)aller(but=suite);else if(s>0&&pos>.995)ranger()});
+// Au bout, un geste de plus dans le meme sens range la page et rend le menu. L'elan du defilement ne compte pas : il faut s'etre arrete.
+let tire_=0,range=false,moletteT=0,arrive=false,relache=0;const scene=$('.scene'),croixEl=$('.croix');
+function reculer(d){scene.style.transition=d?`transform ${d}ms cubic-bezier(.2,.8,.2,1),opacity ${d}ms`:'none';scene.style.transform=tire_?`scale(${1-.16*tire_})`:'';scene.style.borderRadius='';croixEl.style.opacity=tire_>.02?mix(.4,1,tire_):''}
+function ranger(){if(range)return;range=true;scene.style.transition='transform .42s cubic-bezier(.5,0,.8,.4),opacity .42s ease-in';scene.style.transform='scale(.3)';scene.style.opacity=0;setTimeout(()=>{location.href=croixEl.href},430)}
+addEventListener('pageshow',e=>{if(e.persisted){range=false;tire_=0;scene.style.opacity='';reculer(0)}});
+function pousser(v){if(FIXE||range)return;tire_=borne(tire_+v);if(tire_>=1)return ranger();reculer(120);clearTimeout(relache);relache=setTimeout(()=>{tire_=0;reculer(380)},750)}
+const auBout=()=>pos>.9995&&scrollY>=course()-2;
+addEventListener('wheel',e=>{const t=e.timeStamp,pause=t-moletteT;moletteT=t;if(!auBout()){arrive=false;return}if(e.deltaY<=0){arrive=false;return}if(!arrive){if(pause<240)return;arrive=true}pousser(Math.min(e.deltaY*(e.deltaMode?30:1),120)/400)},{passive:true});
+let doigtY=null;addEventListener('touchstart',e=>{doigtY=auBout()?e.touches[0].clientY:null},{passive:true});addEventListener('touchmove',e=>{if(doigtY===null)return;const y=e.touches[0].clientY,d=doigtY-y;doigtY=y;pousser(d/(H*.32))},{passive:true});
+const cr=$('.croix');if(matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{const d=Math.hypot(e.clientX-innerWidth+32,e.clientY-32);cr.style.opacity=d<150?mix(1,.14,borne((d-30)/120)):''},{passive:true});
+// Fenêtre de visibilité d'un texte : entre en [a, a+m], sort en [b-m, b] ; m en fraction du parcours.
+function voir(el,p,a,b,m=.02,dy=40){if(FIXE)return 0;const e=a<=0?1:doux(p,a,a+m),s=b>=1?0:doux(p,b-m,b),o=e*(1-s);if(el._o===o&&o===0)return 0;el._o=o;el.style.opacity=o;el.style.visibility=o>.002?'visible':'hidden';el.style.transform=`translate3d(0,${((1-e)*dy-s*dy).toFixed(1)}px,0)`;return o}
+let largeur=0;function tailler(f){const g=()=>{if(innerWidth===largeur&&matchMedia('(hover:none)').matches&&Math.abs(innerHeight-H)<140)return;largeur=W=innerWidth;H=FIXE?innerHeight:$('.scene').clientHeight||innerHeight;f();if(FIXE)dessine(pos,16);else{pos=borne(scrollY/course());demande()}};addEventListener('resize',g);g()}
+const LONGS='p01 p02 p08 p16 p29 p39'.split(' '),ORDRE='p13 p16 p03 p10 p02 p09 p33 p08 p04 p07 p39 p05 p12 p01 p14 p29'.split(' ');
+$('.penderie').innerHTML=ORDRE.map(p=>`<img class="piece${LONGS.includes(p)?' long':''}" src="img/dressing/dressing-${p}.webp" alt="" decoding="async">`).join('');
+const pieces=$$('.piece'),matiere=$('.matiere'),pied=$('.pied'),obscur=$('.obscur'),[veille,spectre]=$$('.veille'),[nom,dit,c1,c2,pause]=$$('.t'),N=pieces.length;
+window.pret=Promise.all($$('img').map(i=>i.decode()));
+let lx=0,ly=0,sx=null,sy=null,balance=0,elan=0,dernier=0,lp=0;
+const suivre=e=>{sx=e.clientX;sy=e.clientY;demande()};
+addEventListener('pointermove',e=>{if(e.pointerType!=='touch')suivre(e)},{passive:true});
+addEventListener('touchstart',e=>suivre(e.touches[0]),{passive:true});addEventListener('touchmove',e=>suivre(e.touches[0]),{passive:true});
+document.documentElement.addEventListener('pointerleave',()=>{sx=null;demande()});
+const HM=.52; // ou la chemise vient au contact
+haltes=[0,.12,.24,.36,HM,.67,.8,1];
+dessine=(p,dt)=>{if(FIXE)return;
+  // la tringle : on pousse les cintres un par un, celui du milieu s'ouvre de face
+  const rail=p<.46?part(p,0,.46)*8:p<.58?8:8+doux(p,.58,.9)*7+doux(p,.87,.94)*9;
+  const v=rail-dernier;dernier=rail;elan+=(-balance*.028-elan*.13)*(dt/16)+borne(v,-.5,.5)*2.2;balance=borne(balance+elan*(dt/16),-13,13);
+  const pas=W<700?.40*W:.235*W,marge=W<700?.30*W:.092*W;
+  for(let i=0;i<N;i++){const u=i-rail,a=Math.abs(u),s=Math.sign(u),el=pieces[i];if(a>7){el.style.visibility='hidden';continue}el.style.visibility='visible';
+    const x=s*(Math.min(a,1)*pas+Math.max(0,a-1)*marge),ry=-s*66*(1-Math.exp(-a*1.7)),z=-Math.min(a,6)*70+(a<1?(1-a)*60:0);
+    el.style.zIndex=20-Math.round(a*2);el.style.transform=`translate3d(${x.toFixed(1)}px,0,${z.toFixed(0)}px) translateX(-50%) rotateY(${ry.toFixed(2)}deg) rotateZ(${(balance*(.55+.45*Math.exp(-a*.5))).toFixed(2)}deg)`}
+  const m=doux(p,.44,.5)*(1-doux(p,.56,.61));matiere.style.visibility=m>.002?'visible':'hidden';matiere.style.opacity=m;matiere.style.transform=`scale(${mix(.8,1.12,part(p,.43,.62)).toFixed(4)}) translate3d(0,${(mix(5,-5,part(p,.43,.62))).toFixed(2)}%,0)`;
+  const fin=doux(p,.915,.985);veille.style.opacity=fin;spectre.style.opacity=fin*.13;
+  // la lampe : elle suit la souris ou le doigt, sinon elle balaie au rythme du defilement
+  const bx=sx??W*(.5+.07*Math.sin(p*17)),by=sy??H*(.44+.07*Math.cos(p*13));if(!lp){lx=bx;ly=by;lp=1}
+  const k=1-Math.exp(-dt/90);lx+=(bx-lx)*k;ly+=(by-ly)*k;const r=mix(1,W<700?1.25:.82,m)*mix(1,1.75,fin)*(W<700?.86:1)*(1-.72*Math.exp(-Math.pow((p-.915)/.014,2)));
+  obscur.style.transform=`translate3d(${lx.toFixed(1)}px,${ly.toFixed(1)}px,0) scale(${r.toFixed(3)})`;
+  voir(nom,p,-1,.1,.04);pied.style.opacity=voir(dit,p,.17,.42,.035);voir(c1,p,.475,.585,.025);voir(c2,p,.72,.87,.03);voir(pause,p,.95,2,.03);
+  return Math.abs(bx-lx)+Math.abs(by-ly)>.4||Math.abs(balance)+Math.abs(elan)*8>.12};
+tailler(()=>{lp=0});
+</script></body></html>

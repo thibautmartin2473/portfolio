@@ -1,0 +1,107 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Serveur maison</title>
+<style>
+@font-face{font-family:Archivo;src:url(../polices/archivo-latin.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:block}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--nuit);color:var(--encre);font:430 17px/1.4 Archivo,Arial,sans-serif;-webkit-text-size-adjust:100%;scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+body{height:calc(var(--n)*100vh + 100vh);overflow-x:clip}
+.scene{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;contain:strict;--g:clamp(20px,3.2vw,56px)}
+#toile{position:absolute;inset:0;width:100%;height:100%;display:block}
+.grain{position:absolute;inset:0;background:url(img/serveur/grain.png);opacity:var(--grain,.13);pointer-events:none}
+h1,h2,.gros{font-weight:430;font-stretch:122%;letter-spacing:-.055em;line-height:.92;text-wrap:balance}
+h1{font-size:clamp(54px,10.6vw,186px)}
+h2{font-size:clamp(34px,5vw,88px)}
+.phrase{font-size:clamp(20px,1.95vw,33px);line-height:1.2;letter-spacing:-.025em;text-wrap:balance}
+.petit{font-size:clamp(15px,1.12vw,18px);line-height:1.35;letter-spacing:-.005em}
+.t{position:absolute;opacity:0;will-change:transform,opacity;pointer-events:none}
+.croix{position:fixed;right:10px;top:10px;z-index:50;width:44px;height:44px;display:grid;place-items:center;opacity:.14;transition:opacity .2s;outline-offset:-3px}
+.croix svg{width:30px;height:30px;display:block}
+.croix:focus-visible{opacity:1!important}
+@media(hover:none){.croix{opacity:.5}}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+/* sans mouvement : une image fixe en tête, puis les textes à la suite */
+.fixe body{height:auto}.fixe .scene{position:relative;height:auto;contain:none;overflow:clip;padding-bottom:12vh}
+.fixe #toile{position:relative;height:100vh}
+.fixe .t{position:relative!important;inset:auto!important;opacity:1!important;transform:none!important;width:auto!important;max-width:min(900px,88vw)!important;margin:0 0 8vh var(--g);text-align:left!important}
+.fixe .cache-fixe{display:none!important}
+
+/* barre du navigateur mobile : les textes du bas restent au-dessus */
+html:not(.fixe) .scene>.t{margin-bottom:calc(100lvh - 100svh)}
+
+:root{--nuit:#080C0E;--encre:#EEF5F4;--n:9;--grain:.17}
+.une{left:var(--g);bottom:clamp(30px,6vh,58px);width:92vw}.une .phrase{max-width:16em;margin-top:.8em}
+.heure{right:var(--g);top:clamp(46px,7vh,70px);font-size:clamp(78px,14.4vw,252px);line-height:.78;letter-spacing:-.075em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dit{left:var(--g);bottom:clamp(30px,6vh,58px);width:min(13.4em,88vw)}
+.dit h2,h2.dit{font-size:clamp(32px,4.3vw,76px)}
+.ex{right:var(--g);bottom:clamp(30px,6vh,58px);width:clamp(150px,15vw,240px);opacity:.7}.journal{right:var(--g);bottom:clamp(58px,9vh,88px);top:auto;height:44vh;width:clamp(150px,15vw,240px);overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 46%,#000 84%,transparent);mask:linear-gradient(transparent,#000 46%,#000 84%,transparent)}
+.bande{position:absolute;left:0;top:0;will-change:transform;font-size:clamp(16px,1.35vw,23px);line-height:1.7;font-variant-numeric:tabular-nums;white-space:pre}
+.nb{left:var(--g);right:var(--g);bottom:clamp(28px,5.4vh,54px);display:flex;align-items:flex-end;gap:clamp(28px,5vw,92px)}
+.nb b{display:block;font-weight:430;font-stretch:122%;font-size:clamp(56px,9.6vw,170px);line-height:.84;letter-spacing:-.07em;white-space:nowrap;margin-left:-.04em}
+
+.nb span{display:block;margin-top:.55em}
+@media(max-width:700px){.heure{right:auto;left:14px;font-size:27vw}.ex{bottom:auto;top:16.6vh;right:20px;width:134px;font-size:14px}.journal{height:14vh;bottom:auto;top:19vh;right:20px;width:134px}.nb{flex-direction:column;align-items:flex-start;gap:20px}.nb b{font-size:72px}}
+.fixe .ex,.fixe .journal,.fixe .heure{display:none}.fixe .nb{display:block}.fixe .nb div{margin-bottom:5vh}
+</style></head><body data-fixe="4.4">
+<a class="croix" href="../index.html#theme-ia" aria-label="Fermer"><svg viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="chr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdfefe"/><stop offset=".34" stop-color="#8b959b"/><stop offset=".52" stop-color="#f4f6f7"/><stop offset=".72" stop-color="#737d83"/><stop offset="1" stop-color="#e8ecee"/></linearGradient></defs><path d="M5 7.200 7.200 5 15 12.800 22.800 5 25 7.200 17.200 15 25 22.800 22.800 25 15 17.200 7.200 25 5 22.800 12.800 15Z" fill="url(#chr)"/></svg></a>
+<main class="scene"><canvas id="toile" aria-hidden="true"></canvas><div class="grain cache-fixe"></div>
+<div class="t heure" data-q="0 0 99 99" data-dy="0" id="h" aria-hidden="true">18:00</div>
+<div class="t une" data-q="0 0 .95 1.1"><h1>Serveur maison</h1><p class="phrase">Un vieux PC, monté pour travailler quand le mien est fermé.</p></div>
+<h2 class="t dit" data-q="1.55 1.68 3.58 3.7">Deux machines sur un réseau privé et chiffré.</h2>
+<h2 class="t dit" data-q="3.85 3.98 5.78 5.9">Un contrôle toutes les cinq minutes, prévu pour relancer ce qui tombe.</h2>
+<div class="t journal petit" data-q="3.7 4.1 5.7 6" data-dy="0" aria-hidden="true"><div class="bande" id="bande"></div></div>
+<p class="t ex petit" data-q="3.7 4.1 5.7 6" data-dy="0">Journal d'exemple</p>
+<h2 class="t dit" data-q="6.05 6.18 7.58 7.7">Claude Code y est installé et se commande depuis le téléphone.</h2>
+<div class="t nb phrase" data-q="7.95 8.1 99 99"><div><b>1 163</b><span>heures de travail cumulées</span></div><div><b>14</b><span>agents spécialisés</span></div></div>
+</main>
+<script>
+// Moteur commun : la position de défilement (en écrans) est la seule horloge. Aucune boucle au repos.
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const borne=(x,a=0,b=1)=>x<a?a:x>b?b:x,mix=(a,b,t)=>a+(b-a)*t,seg=(p,a,b)=>borne((p-a)/(b-a)),doux=t=>t*t*(3-2*t),plus=t=>1-(1-t)**3;
+const fixe=matchMedia('(prefers-reduced-motion:reduce)').matches;if(fixe)document.documentElement.classList.add('fixe');
+const toile=$('#toile'),cx=toile.getContext('2d',{alpha:false});let W=0,H=0,K=1,p=0,cible=0,tourne=0,avant=0,sale=true;
+const textes=$$('.t').map(e=>({e,q:(e.dataset.q||'0 0 99 99').split(' ').map(Number),dy:+(e.dataset.dy??36),o:-1}));
+function placer(){for(const t of textes){const[a,b,c,d]=t.q,o=(b>a?doux(seg(p,a,b)):+(p>=a))*(1-doux(seg(p,c,d))),y=(1-(b>a?seg(p,a,b):1))*t.dy-seg(p,c,d)*t.dy;if(o!==t.o||o>0){t.e.style.opacity=o.toFixed(3);t.e.style.transform=`translate3d(0,${y.toFixed(1)}px,0)`;t.o=o;}}}
+function image(t){const dt=Math.min(64,Math.max(8,t-avant));avant=t;const e=cible-p;p=Math.abs(e)<.0006?cible:p+e*(1-Math.exp(-dt/85));sale=false;if(!fixe)placer();peindre(p);if(p!==cible||sale)tourne=requestAnimationFrame(image);else tourne=0;}
+function reveil(){if(!tourne){avant=performance.now();tourne=requestAnimationFrame(image);}}
+function mesurer(){const r=toile.getBoundingClientRect();W=r.width;H=r.height;K=Math.min(devicePixelRatio||1,W<700?2:1.35);toile.width=Math.round(W*K);toile.height=Math.round(H*K);cx.setTransform(K,0,0,K,0,0);window.poser&&poser();sale=true;reveil();}
+addEventListener('scroll',()=>{if(fixe)return;cible=Math.max(0,scrollY/H);reveil();},{passive:true});
+let lw=0;addEventListener('resize',()=>{if(innerWidth===lw&&matchMedia('(hover:none)').matches)return;lw=innerWidth;mesurer();if(!fixe)cible=scrollY/H;});
+addEventListener('wheel',e=>{if(!e.ctrlKey&&Math.abs(e.deltaX)>Math.abs(e.deltaY))scrollBy(0,e.deltaX);},{passive:true});
+const quitter=()=>{location.href='../index.html#theme-ia';};
+// Au bout, un geste de plus dans le même sens range la page et rend le menu. L'élan du défilement ne compte pas : il faut s'être arrêté.
+{const sc=$('.scene'),cr=$('.croix');let tire=0,range=false,tM=0,arrive=false,rel=0,dY=null;const auBout=()=>scrollY>=document.documentElement.scrollHeight-innerHeight-2;
+const reculer=d=>{sc.style.transition=d?`transform ${d}ms cubic-bezier(.2,.8,.2,1),opacity ${d}ms`:'none';sc.style.transform=tire?`scale(${1-.16*tire})`:'';if(tire>.02)cr.style.opacity=mix(.4,1,tire);};
+const ranger=()=>{if(range)return;range=true;sc.style.transition='transform .42s cubic-bezier(.5,0,.8,.4),opacity .42s ease-in';sc.style.transform='scale(.3)';sc.style.opacity=0;setTimeout(quitter,430);};
+const pousser=v=>{if(fixe||range)return;tire=borne(tire+v,0,1);if(tire>=1)return ranger();reculer(120);clearTimeout(rel);rel=setTimeout(()=>{tire=0;reculer(380);},750);};
+addEventListener('pageshow',e=>{if(e.persisted){range=false;tire=0;sc.style.opacity='';reculer(0);}});
+addEventListener('wheel',e=>{const t=e.timeStamp,pause=t-tM,d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;tM=t;if(e.ctrlKey||!auBout()||d<=0){arrive=false;return;}if(!arrive){if(pause<240)return;arrive=true;}pousser(Math.min(d*(e.deltaMode?30:1),120)/400);},{passive:true});
+addEventListener('touchstart',e=>{dY=auBout()&&e.touches.length===1?e.touches[0].clientY:null;},{passive:true});addEventListener('touchmove',e=>{if(dY===null)return;const y=e.touches[0].clientY,d=dY-y;dY=y;pousser(d/(innerHeight*.32));},{passive:true});}
+addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey)return;const k=e.key;if(k==='Escape')return quitter();const pas={ArrowDown:.3,ArrowRight:.3,ArrowUp:-.3,ArrowLeft:-.3,PageDown:.9,PageUp:-.9}[k]??(k===' '&&!e.target.closest?.('a,button')?(e.shiftKey?-.9:.9):0);if(pas){e.preventDefault();scrollBy({top:pas*innerHeight,behavior:'instant'});}});
+const croix=$('.croix');if(matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{const d=Math.hypot(e.clientX-innerWidth+32,e.clientY-32),o=d<150?mix(1,.14,seg(d,40,150)):.14;if(croix._o!==o){croix._o=o;croix.style.opacity=o.toFixed(2);}},{passive:true});
+// Suites d'images : seules les voisines restent décodées, la plus proche déjà prête est dessinée.
+// Chargement par file de six : d'abord l'image demandée et ses voisines, puis le reste dans l'ordre de la page.
+const file=[];let encours=0;function charger(m){if(m.lance)return;m.lance=1;encours++;m.src=m.adr;}
+function suivante(){while(encours<6&&file.length)charger(file.shift());}
+function suite(dos,n){const s={n,im:[],bm:new Map(),en:new Set(),der:-1};for(let i=0;i<n;i++){const m=new Image();m.decoding='async';m.adr=`img/serveur/${dos}/${String(i).padStart(2,'0')}.webp`;m.onload=m.onerror=()=>{encours--;suivante();if(Math.abs(i-s.der)<7){s.der=-1;sale=true;reveil();}};s.im.push(m);file.push(m);}setTimeout(suivante,60);
+  s.prendre=x=>{const i=borne(Math.round(x),0,n-1);if(s.der!==i){s.der=i;for(const[k,b]of s.bm)if(Math.abs(k-i)>9){b.close();s.bm.delete(k);}
+      for(const j of[0,1,-1,2,-2,3,-3,4,5,6]){const k=i+j,m=s.im[k];if(m&&Math.abs(j)<4)charger(m);if(m&&!s.bm.has(k)&&!s.en.has(k)&&m.complete&&m.naturalWidth){s.en.add(k);createImageBitmap(m).then(b=>{s.en.delete(k);s.bm.set(k,b);if(Math.abs(k-s.der)<2){sale=true;reveil();}}).catch(()=>s.en.delete(k));}}}
+    for(let j=0;j<n;j++){if(s.bm.has(i-j))return s.bm.get(i-j);if(s.bm.has(i+j))return s.bm.get(i+j);}return null;};return s;}
+const couvrir=(m,x,y,w,h,fx=.5,fy=.5,z=1)=>{if(!m)return;const e=Math.max(w/m.width,h/m.height)*z,lw=m.width*e,lh=m.height*e;cx.drawImage(m,x+(w-lw)*fx,y+(h-lh)*fy,lw,lh);};
+function partir(){lw=innerWidth;if(fixe)p=cible=+(document.body.dataset.fixe||0);mesurer();if(!fixe)p=cible=scrollY/H;document.fonts?.ready.then(()=>{window.poser&&poser();sale=true;reveil();});}
+
+// Une journée entière : la position donne l'heure, l'heure choisit l'image.
+const HJ=[18,19.2,20.6,22,...Array.from({length:16},(_,i)=>22.6+i/15),24.6,26,27.6,29.2,...Array.from({length:20},(_,i)=>31+11*i/19)],HI=[0,2,4,7,10,12,14,16,19,26,33,43].map(i=>HJ[i]),piece=suite('nuit',HI.length);
+const ETAPES=[[0,18],[.7,18],[1.7,22.55],[3.4,23.65],[5.8,30.4],[8.3,42],[9,42]];
+const heure=p=>{let i=0;while(i<ETAPES.length-2&&p>ETAPES[i+1][0])i++;const[a,b]=ETAPES[i],[c,d]=ETAPES[i+1];return mix(b,d,borne((p-a)/(c-a)));};
+const n2=x=>String(x).padStart(2,'0'),elH=$('#h'),bande=$('#bande');let der='',ombre,pasL=30;
+// Journal d'exemple : une ligne toutes les cinq minutes, de 23 h 30 à 7 h.
+const D0=23.5,NL=90;bande.textContent=Array.from({length:NL},(_,i)=>{const m=Math.round((D0*60+i*5))%1440;return n2(Math.floor(m/60))+':'+n2(m%60)+'  contrôle';}).join('\n');
+function poser(){pasL=bande.offsetHeight/NL;ombre=cx.createLinearGradient(0,H*.5,0,H);ombre.addColorStop(0,'rgba(8,12,14,0)');ombre.addColorStop(1,'rgba(8,12,14,.86)');}
+function peindre(p){const h=heure(p),mn=Math.round(h*60)%1440,t=n2(Math.floor(mn/60))+':'+n2(mn%60);if(t!==der){der=t;elH.textContent=t;}
+  let i=0;while(i<HI.length-2&&HI[i+1]<=h)i++;const f=borne((h-HI[i])/(HI[i+1]-HI[i])),a=piece.prendre(i+(f>.98?1:0)),b=f>.02&&f<.98?piece.bm.get(i+1):null;
+  const tel=W<700,fx=tel?mix(.62,.2,doux(seg(p,3.2,4.4)))+.14*doux(seg(p,6.2,8)):.5,fy=tel?1:mix(1,.82,doux(seg(p,3.4,5.6))),z=tel?1:1.02;
+  cx.fillStyle='#080C0E';cx.fillRect(0,0,W,H);couvrir(a,0,0,W,H,fx,fy,z);if(b){cx.globalAlpha=f;couvrir(b,0,0,W,H,fx,fy,z);cx.globalAlpha=1;}
+  cx.fillStyle=ombre;cx.fillRect(0,H*.5,W,H*.5);
+  if(p>3.5&&p<6.2){const l=(h*60-D0*60)/5,haut=(tel?H*.14:H*.44)*.74;bande.style.transform=`translate3d(0,${(haut-l*pasL).toFixed(1)}px,0)`;}}
+partir();
+</script></body></html>

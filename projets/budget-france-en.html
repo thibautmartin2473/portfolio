@@ -1,0 +1,196 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>French Budget</title>
+<style>
+@font-face{font-family:Archivo;src:url(../polices/archivo-latin.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:block}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--nuit);color:var(--encre);font:430 17px/1.4 Archivo,Arial,sans-serif;-webkit-text-size-adjust:100%;scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+body{height:calc(var(--n)*100vh + 100vh);overflow-x:clip}
+.scene{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;contain:strict;--g:clamp(20px,3.2vw,56px)}
+#toile{position:absolute;inset:0;width:100%;height:100%;display:block}
+.grain{position:absolute;inset:0;background:url(img/budget-france/grain.png);opacity:var(--grain,.13);pointer-events:none}
+h1,h2,.gros{font-weight:430;font-stretch:122%;letter-spacing:-.055em;line-height:.92;text-wrap:balance}
+h1{font-size:clamp(54px,10.6vw,186px)}
+h2{font-size:clamp(34px,5vw,88px)}
+.phrase{font-size:clamp(20px,1.95vw,33px);line-height:1.2;letter-spacing:-.025em;text-wrap:balance}
+.petit{font-size:clamp(15px,1.12vw,18px);line-height:1.35;letter-spacing:-.005em}
+.t{position:absolute;opacity:0;will-change:transform,opacity;pointer-events:none}
+.croix{position:fixed;right:10px;top:10px;z-index:50;width:44px;height:44px;display:grid;place-items:center;opacity:.14;transition:opacity .2s;outline-offset:-3px}
+.croix svg{width:30px;height:30px;display:block}
+.croix:focus-visible{opacity:1!important}
+@media(hover:none){.croix{opacity:.5}}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+/* sans mouvement : une image fixe en tête, puis les textes à la suite */
+.fixe body{height:auto}.fixe .scene{position:relative;height:auto;contain:none;overflow:clip;padding-bottom:12vh}
+.fixe #toile{position:relative;height:100vh}
+.fixe .t{position:relative!important;inset:auto!important;opacity:1!important;transform:none!important;width:auto!important;max-width:min(900px,88vw)!important;margin:0 0 8vh var(--g);text-align:left!important}
+.fixe .cache-fixe{display:none!important}
+
+/* barre du navigateur mobile : les textes du bas restent au-dessus */
+html:not(.fixe) .scene>.t{margin-bottom:calc(100lvh - 100svh)}
+
+:root{--nuit:#F6F6FD;--encre:#050468;--n:13.8;--grain:.1}
+.croix path{stroke:#000091;stroke-width:.8}
+/* la rue : un mur d'affiches de face, puis de côté, le palais au point de fuite */
+.rue,.scene>.t{z-index:2}.palais{z-index:1}.rue,.cam{position:absolute;inset:0}.rue{overflow:hidden}.cam{transform-style:preserve-3d;will-change:transform}
+.palais{position:absolute;left:0;top:0;will-change:transform;transform-origin:50% 50%}
+.pan{position:absolute;left:0;top:0;background:#D5D6E2 url(img/budget-france/mur/fond.webp) 0 0/100% 100%}
+.aff{position:absolute;margin:0;transform-origin:50% 0;will-change:transform,opacity}
+.aff img{display:block;width:100%;height:100%}
+.aff p{position:absolute;left:7%;right:4%;bottom:2.7%;line-height:.94;letter-spacing:-.035em;font-size:calc(var(--a)*.13);font-weight:640;white-space:nowrap}
+.aff small{display:block;font-size:calc(var(--a)*.054);letter-spacing:-.01em;font-weight:480;margin-bottom:.12em}
+.bandeau{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:0 var(--g);background:#FAFAFF;clip-path:polygon(0 7%,6% 3%,13% 8%,22% 2%,31% 6%,43% 1%,55% 6%,64% 2%,76% 7%,88% 2%,100% 6%,100% 95%,91% 99%,80% 94%,69% 99%,57% 95%,46% 100%,34% 95%,23% 99%,12% 94%,5% 98%,0 94%)}
+.bandeau h1{font-size:calc(var(--b)*.66);line-height:1;letter-spacing:-.06em;margin:0;white-space:nowrap}
+.bandeau p{text-align:right;max-width:21em}
+.silence{left:var(--g);top:clamp(40px,6.4vh,64px);width:94vw}.silence h2{font-size:clamp(40px,7.7vw,142px);line-height:.98;letter-spacing:-.06em}
+.sur{left:var(--g);top:clamp(24px,4.4vh,40px)}
+.sur b{display:block;font-weight:430;font-size:clamp(30px,3.3vw,58px);letter-spacing:-.05em;font-stretch:122%;line-height:1}
+.sur span{display:block;margin-top:.45em}
+/* le débit : les chiffres posés sur les blocs du canvas */
+.debit{position:absolute;inset:0;z-index:2;pointer-events:none}
+.lab{position:absolute;opacity:0;will-change:opacity;color:#fff;padding:0 var(--g);display:flex;flex-direction:column;justify-content:center;line-height:1.05;overflow:hidden}
+.lab span{font-size:clamp(13px,1.35vw,24px);letter-spacing:-.025em;font-weight:480}.lab b{font-weight:430;font-stretch:118%;font-size:clamp(25px,3.7vw,66px);line-height:.98;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.lab.hors{flex-direction:row;align-items:center;justify-content:space-between;gap:6px}.lab.hors b{font-size:clamp(17px,1.9vw,34px);letter-spacing:-.04em}.lab.hors.g{color:#000091}.lab.hors.d{color:#D40E1A}.lab.hors span{font-size:clamp(12px,1.06vw,18px)}
+.lab.tete{color:var(--encre);justify-content:flex-end;overflow:visible}.lab.d{text-align:right}.lab.hors.d{text-align:left}
+.lab.pied{color:var(--encre);align-items:center;text-align:center;justify-content:flex-start;overflow:visible;white-space:nowrap;padding:0}
+.trou{left:0;width:100%;text-align:center}.trou b{display:block;font-weight:430;font-stretch:122%;font-size:clamp(108px,22vw,400px);line-height:.84;letter-spacing:-.075em;font-variant-numeric:tabular-nums}.trou span{display:block;margin-top:.7em}
+.tva{left:var(--g);right:var(--g);top:clamp(34px,6.5vh,64px);display:flex;justify-content:space-between;align-items:baseline;gap:24px}.tva h2{font-size:clamp(30px,4.4vw,80px)}.tva b{font-weight:430;font-stretch:118%;font-size:clamp(46px,7vw,126px);line-height:.9;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.source{right:var(--g);top:clamp(26px,4.6vh,42px);text-align:right;padding-right:44px;width:min(23em,34vw)}
+.compte{left:var(--g);bottom:clamp(26px,5vh,48px);width:min(1000px,60vw)}
+.compte b{display:block;font-size:clamp(84px,13vw,236px);line-height:.82;letter-spacing:-.07em;font-stretch:122%;margin-left:-.04em}
+.compte span{display:block;margin-top:.7em;max-width:20em}
+.invis{right:var(--g);bottom:clamp(26px,5vh,48px);width:29vw;text-align:right}.outil{left:var(--g);top:clamp(40px,6.4vh,66px);width:62vw}.outil h2{font-size:clamp(34px,4.4vw,78px)}.outil p{margin-top:.6em}
+.invis h2{font-size:clamp(30px,3.5vw,62px)}
+.credits{right:var(--g);top:clamp(26px,4.6vh,42px);width:min(38em,30vw);padding-right:40px;text-align:right;font-size:11px;line-height:1.3;letter-spacing:0;color:#4A4A8C}
+@media(max-width:700px){.lab{padding:0 10px}.lab.g{padding-left:20px}.lab.hors span{max-width:5em}.trou b{font-size:27vw}.tva{display:block;top:62px}.tva b{display:block;margin-top:.12em}.source{top:auto;bottom:18px;left:var(--g);right:auto;text-align:left;width:88vw;padding:0}
+.bandeau{padding:0 18px;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px}.bandeau h1{font-size:12.6vw}.bandeau p{font-size:11.5px;line-height:1.1;max-width:none;text-align:left;letter-spacing:-.01em}
+.silence h2{font-size:12.4vw}
+.compte{bottom:212px;width:88vw}.invis{left:var(--g);right:auto;width:86vw;bottom:26px;text-align:left}.invis h2{font-size:33px}.outil{width:86vw}
+.credits{top:184px;left:var(--g);right:auto;width:88vw;text-align:left;padding:0;font-size:10.5px}}
+.fixe .rue{position:relative;height:100vh;margin-bottom:6vh}.fixe .cam{transform:none!important}.fixe .pan~.pan{display:none}.fixe .palais{position:relative;display:block;width:100%!important;height:auto!important;transform:none!important;opacity:1!important}
+.fixe .scene{display:flex;flex-direction:column}.fixe .rue{order:-2}.fixe #toile{order:-1;flex:none}.fixe .debit{top:106vh;bottom:auto;height:100vh}.fixe .sur,.fixe .trou,.fixe .tva{display:none}
+</style></head><body data-fixe="6.2">
+<a class="croix" href="../en.html#theme-finance" aria-label="Close"><svg viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="chr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdfefe"/><stop offset=".34" stop-color="#8b959b"/><stop offset=".52" stop-color="#f4f6f7"/><stop offset=".72" stop-color="#737d83"/><stop offset="1" stop-color="#e8ecee"/></linearGradient></defs><path d="M5 7.200 7.200 5 15 12.800 22.800 5 25 7.200 17.200 15 25 22.800 22.800 25 15 17.200 7.200 25 5 22.800 12.800 15Z" fill="url(#chr)"/></svg></a>
+<main class="scene"><canvas id="toile" aria-hidden="true"></canvas>
+<div class="rue" id="rue"><div class="cam" id="cam"></div></div>
+<div class="t silence" data-q="3 3.4 3.75 4.1"><h2>Cut through the media noise.</h2></div>
+<img class="palais" id="palais" src="img/budget-france/mur/palais.webp" width="1700" height="1042" alt="The Élysée Palace, seen from the main courtyard" decoding="async">
+<div class="t sur" data-q="4.25 4.6 6.55 6.8" data-dy="0" aria-hidden="true"><b>French Budget</b><span class="petit">2027 presidential election</span></div>
+<p class="t source petit" data-q="4.8 5.2 6.55 6.8" data-dy="0">Enacted 2026 budgets, in billions of euros.</p>
+<div class="debit" id="debit"></div>
+<div class="t tva" data-q="7.15 7.4 8.4 8.65" data-dy="0"><h2>Net VAT, central government's share</h2><b id="tva">99.8</b></div>
+<p class="t trou" id="trou" data-q="7 7.3 8.4 8.65" data-dy="0"><b id="solde">143.7</b><span class="phrase">billion euros to borrow</span></p>
+<p class="t compte" data-q="9.15 9.6 11.7 12"><b id="nb">749</b><span class="phrase" id="lib">pledges from eight candidates, logged with sources, unranked.</span></p>
+<div class="t invis" data-q="10.35 10.8 11.7 12"><h2>351 pledges could not be verified.</h2></div>
+<div class="t outil" data-q="12.1 12.5 99 99"><h2>The budget, line by line.</h2><p class="phrase">1,035 spending and revenue lines.</p></div>
+<p class="t credits" data-q="12.4 12.8 99 99" data-dy="0">Photos cropped and tinted. G. Attal: Ismail Aissoub, CC BY 4.0. R. Glucksmann: European Union 2024, source EP. M. Le Pen: VOX España, public domain. D. Lisnard: Grégor Sauvagère, CC BY-SA 4.0. J.-L. Mélenchon: jlm2017.fr, CC BY 4.0. É. Philippe: Maxime Davaine, CC BY 4.0. B. Retailleau: European Union. M. Tondelier: Greenbox, CC BY-SA 4.0. Élysée: U.S. Department of State, public domain.</p>
+<div class="grain cache-fixe"></div>
+</main>
+<script>
+// Moteur commun : la position de défilement (en écrans) est la seule horloge. Aucune boucle au repos.
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const borne=(x,a=0,b=1)=>x<a?a:x>b?b:x,mix=(a,b,t)=>a+(b-a)*t,seg=(p,a,b)=>borne((p-a)/(b-a)),doux=t=>t*t*(3-2*t),plus=t=>1-(1-t)**3;
+const fixe=matchMedia('(prefers-reduced-motion:reduce)').matches;if(fixe)document.documentElement.classList.add('fixe');
+const toile=$('#toile'),cx=toile.getContext('2d',{alpha:false});let W=0,H=0,K=1,p=0,cible=0,tourne=0,avant=0,sale=true;
+const textes=$$('.t').map(e=>({e,q:(e.dataset.q||'0 0 99 99').split(' ').map(Number),dy:+(e.dataset.dy??36),o:-1}));
+function placer(){for(const t of textes){const[a,b,c,d]=t.q,o=(b>a?doux(seg(p,a,b)):+(p>=a))*(1-doux(seg(p,c,d))),y=(1-(b>a?seg(p,a,b):1))*t.dy-seg(p,c,d)*t.dy;if(o!==t.o||o>0){t.e.style.opacity=o.toFixed(3);t.e.style.transform=`translate3d(0,${y.toFixed(1)}px,0)`;t.o=o;}}}
+function image(t){const dt=Math.min(64,Math.max(8,t-avant));avant=t;const e=cible-p;p=Math.abs(e)<.0006?cible:p+e*(1-Math.exp(-dt/85));sale=false;if(!fixe)placer();peindre(p);if(p!==cible||sale)tourne=requestAnimationFrame(image);else tourne=0;}
+function reveil(){if(!tourne){avant=performance.now();tourne=requestAnimationFrame(image);}}
+function mesurer(){const r=toile.getBoundingClientRect();W=r.width;H=r.height;K=Math.min(devicePixelRatio||1,W<700?2:1.35);toile.width=Math.round(W*K);toile.height=Math.round(H*K);cx.setTransform(K,0,0,K,0,0);window.poser&&poser();sale=true;reveil();}
+addEventListener('scroll',()=>{if(fixe)return;cible=Math.max(0,scrollY/H);reveil();},{passive:true});
+let lw=0;addEventListener('resize',()=>{if(innerWidth===lw&&matchMedia('(hover:none)').matches)return;lw=innerWidth;mesurer();if(!fixe)cible=scrollY/H;});
+addEventListener('wheel',e=>{if(!e.ctrlKey&&Math.abs(e.deltaX)>Math.abs(e.deltaY))scrollBy(0,e.deltaX);},{passive:true});
+const quitter=()=>{location.href='../en.html#theme-finance';};
+// Au bout, un geste de plus dans le même sens range la page et rend le menu. L'élan du défilement ne compte pas : il faut s'être arrêté.
+{const sc=$('.scene'),cr=$('.croix');let tire=0,range=false,tM=0,arrive=false,rel=0,dY=null;const auBout=()=>scrollY>=document.documentElement.scrollHeight-innerHeight-2;
+const reculer=d=>{sc.style.transition=d?`transform ${d}ms cubic-bezier(.2,.8,.2,1),opacity ${d}ms`:'none';sc.style.transform=tire?`scale(${1-.16*tire})`:'';if(tire>.02)cr.style.opacity=mix(.4,1,tire);};
+const ranger=()=>{if(range)return;range=true;sc.style.transition='transform .42s cubic-bezier(.5,0,.8,.4),opacity .42s ease-in';sc.style.transform='scale(.3)';sc.style.opacity=0;setTimeout(quitter,430);};
+const pousser=v=>{if(fixe||range)return;tire=borne(tire+v,0,1);if(tire>=1)return ranger();reculer(120);clearTimeout(rel);rel=setTimeout(()=>{tire=0;reculer(380);},750);};
+addEventListener('pageshow',e=>{if(e.persisted){range=false;tire=0;sc.style.opacity='';reculer(0);}});
+addEventListener('wheel',e=>{const t=e.timeStamp,pause=t-tM,d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;tM=t;if(e.ctrlKey||!auBout()||d<=0){arrive=false;return;}if(!arrive){if(pause<240)return;arrive=true;}pousser(Math.min(d*(e.deltaMode?30:1),120)/400);},{passive:true});
+addEventListener('touchstart',e=>{dY=auBout()&&e.touches.length===1?e.touches[0].clientY:null;},{passive:true});addEventListener('touchmove',e=>{if(dY===null)return;const y=e.touches[0].clientY,d=dY-y;dY=y;pousser(d/(innerHeight*.32));},{passive:true});}
+addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey)return;const k=e.key;if(k==='Escape')return quitter();const pas={ArrowDown:.3,ArrowRight:.3,ArrowUp:-.3,ArrowLeft:-.3,PageDown:.9,PageUp:-.9}[k]??(k===' '&&!e.target.closest?.('a,button')?(e.shiftKey?-.9:.9):0);if(pas){e.preventDefault();scrollBy({top:pas*innerHeight,behavior:'instant'});}});
+const croix=$('.croix');if(matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{const d=Math.hypot(e.clientX-innerWidth+32,e.clientY-32),o=d<150?mix(1,.14,seg(d,40,150)):.14;if(croix._o!==o){croix._o=o;croix.style.opacity=o.toFixed(2);}},{passive:true});
+// Suites d'images : seules les voisines restent décodées, la plus proche déjà prête est dessinée.
+// Chargement par file de six : d'abord l'image demandée et ses voisines, puis le reste dans l'ordre de la page.
+const file=[];let encours=0;function charger(m){if(m.lance)return;m.lance=1;encours++;m.src=m.adr;}
+function suivante(){while(encours<6&&file.length)charger(file.shift());}
+function suite(dos,n){const s={n,im:[],bm:new Map(),en:new Set(),der:-1};for(let i=0;i<n;i++){const m=new Image();m.decoding='async';m.adr=`img/budget-france/${dos}/${String(i).padStart(2,'0')}.webp`;m.onload=m.onerror=()=>{encours--;suivante();if(Math.abs(i-s.der)<7){s.der=-1;sale=true;reveil();}};s.im.push(m);file.push(m);}setTimeout(suivante,60);
+  s.prendre=x=>{const i=borne(Math.round(x),0,n-1);if(s.der!==i){s.der=i;for(const[k,b]of s.bm)if(Math.abs(k-i)>9){b.close();s.bm.delete(k);}
+      for(const j of[0,1,-1,2,-2,3,-3,4,5,6]){const k=i+j,m=s.im[k];if(m&&Math.abs(j)<4)charger(m);if(m&&!s.bm.has(k)&&!s.en.has(k)&&m.complete&&m.naturalWidth){s.en.add(k);createImageBitmap(m).then(b=>{s.en.delete(k);s.bm.set(k,b);if(Math.abs(k-s.der)<2){sale=true;reveil();}}).catch(()=>s.en.delete(k));}}}
+    for(let j=0;j<n;j++){if(s.bm.has(i-j))return s.bm.get(i-j);if(s.bm.has(i+j))return s.bm.get(i+j);}return null;};return s;}
+const couvrir=(m,x,y,w,h,fx=.5,fy=.5,z=1)=>{if(!m)return;const e=Math.max(w/m.width,h/m.height)*z,lw=m.width*e,lh=m.height*e;cx.drawImage(m,x+(w-lw)*fx,y+(h-lh)*fy,lw,lh);};
+function partir(){lw=innerWidth;if(fixe)p=cible=+(document.body.dataset.fixe||0);mesurer();if(!fixe)p=cible=scrollY/H;document.fonts?.ready.then(()=>{window.poser&&poser();sale=true;reveil();});}
+
+const ENCRE='#000091',PAPIER='#F6F6FD',DEC=1.2;let g=11;const al=()=>(g=(g*16807)%2147483647)/2147483647;
+// Huit candidats, ordre alphabétique, même format, même cadrage, même encre. Rien d'autre que leur nom.
+const NOMS=[['attal','Gabriel','Attal'],['glucksmann','Raphaël','Glucksmann'],['lepen','Marine','Le Pen'],['lisnard','David','Lisnard'],['melenchon','Jean-Luc','Mélenchon'],['philippe','Édouard','Philippe'],['retailleau','Bruno','Retailleau'],['tondelier','Marine','Tondelier']];
+const cam=$('#cam'),rue=$('#rue'),palais=$('#palais'),PANS=[];
+for(let c=0;c<2;c++)for(let i=0;i<3;i++){const e=document.createElement('div'),un=!c&&!i;e.className='pan';if(!un)e.setAttribute('aria-hidden','true');
+  e.innerHTML=NOMS.map(n=>`<figure class="aff"><img src="img/budget-france/mur/${n[0]}.webp" width="480" height="640" alt="" decoding="async"><p><small>${n[1]}</small>${n[2]}</p></figure>`).join('')+(un?`<div class="bandeau"><h1>French Budget</h1><p class="petit">Posters imagined for this page, unconnected to the campaigns.</p></div>`:'');
+  cam.append(e);PANS.push({e,c,i,a:$$('.aff',e).map(f=>({f,r:(al()-.5)*2.6,h:al(),s:(al()-.5)*50}))});}
+let P,GAP,CZ,XE,wI,hI;
+// Le débit de l'appli : ce que chaque bloc reçoit ou dépense, puis la part qui passe vraiment par la colonne
+// (les transferts internes de l'État, 6,1 au social et 48,8 aux collectivités, ne comptent qu'une fois). Milliards d'euros, 2026.
+const REC=[['Social protection','839',839,832.9],['Central government','392',392.4,392.4],['Local authorities','273',273,224.2],['Outside the three blocks','146',146,146]],DEP=[['Social protection','840',839.7,839.7],['Central government','527',527.2,472.3],['Local authorities','281',281.1,281.1],['Outside the three blocks','146',146.1,146.1]],TOT=1739.2,RECU=1595.5,PLUS=10.2;
+const BLEU='#000091',ROUGE='#D40E1A',BC='#B7C8F5',RC='#FABCBE',fr=x=>x.toFixed(1);
+const ecr=suite('budget',20),debit=$('#debit'),mk=(c,h)=>{const e=document.createElement('div');e.className='lab '+c;e.innerHTML=h;debit.append(e);return e;};
+const lab=(L,c)=>L.map((b,i)=>mk(c+(i===3?' hors':''),`<span>${b[0]}</span><b>${b[1]}</b>`)),LG=lab(REC,'g'),LD=lab(DEP,'d'),TG=mk('g tete','<span>Revenue</span><b>1,595</b>'),TD=mk('d tete','<span>Spending</span><b>1,739</b>'),PIED=mk('pied',"<b>143.7</b><span>to borrow</span>");
+const elS=$('#solde'),elT=$('#tva');let G={};
+const mettre=(e,x,y,w,h)=>{e.style.left=x.toFixed(1)+'px';e.style.top=y.toFixed(1)+'px';e.style.width=w.toFixed(1)+'px';e.style.height=h.toFixed(1)+'px';};
+let tel,pts=[];
+function poser(){tel=W<700;const m=tel?20:W*.032,ep=tel?1.5:2;
+  // le mur : quatre colonnes sur deux rangs, ou deux sur quatre au téléphone
+  P=W*(tel?1.6:.9);GAP=W*(tel?.56:.84);CZ=GAP/2;XE=3.2*W;const hM=H*1.005,col=tel?2:4,rg=8/col,hb=tel?H*.115:H*.125,ha=(hM-hb)/rg*(tel?.965:.985),la=Math.min(ha*.75,W/col*.93),hh=la/.75;rue.style.perspective=P+'px';
+  for(const q of PANS){const e=q.e;mettre(e,0,(H-hM)/2,W,hM);e.style.transform=q.c?`translate3d(${(W*(q.i+.5)-W/2).toFixed(1)}px,0,${GAP.toFixed(1)}px) rotateY(180deg)`:`translate3d(${(W*q.i).toFixed(1)}px,0,0)`;e.style.setProperty('--a',la+'px');
+    q.a.forEach((o,k)=>{const x=(k%col+.5)*W/col-la/2,r=Math.floor(k/col),y=r*(hM-hb)/rg+(r>=rg/2?hb:0)+((hM-hb)/rg-hh)/2;mettre(o.f,x,y,la,hh);o.x=(q.i+(q.c?1-(x+la/2)/W:(x+la/2)/W))*W;});
+    const b=$('.bandeau',e);if(b){b.style.top=((hM-hb)/2-hb*.02)+'px';b.style.height=hb*1.04+'px';b.style.setProperty('--b',hb+'px');}}
+  wI=tel?W*2.2:W*1.04;hI=wI*1042/1700;palais.style.width=wI+'px';palais.style.height=hI+'px';
+  // le débit : une colonne au centre, les blocs aux bords de l'écran
+  {const cw=tel?W*.18:W*.13,yT=H*(tel?.25:.25),hC=H*(tel?.57:.585),k=hC/TOT,bw=tel?W*.31:W*.2,ec=tel?7:10,pile=(L,yc)=>{const h=L.reduce((a,b)=>a+b[2]*k,0)+3*ec;let y=yc-h/2;return L.map(b=>{const o=[y,b[2]*k,b[3]*k];y+=o[1]+ec;return o;});};
+    const y0=yT+RECU*k,ZM=H*.62/((TOT-RECU)*k),T=H*.27;G={cw,yT,hC,k,bw,y0,ZM,fy:(T-ZM*y0)/(1-ZM),g:pile(REC,yT+hC/2),d:pile(DEP,yT+hC/2)};
+    LG.forEach((e,i)=>mettre(e,0,G.g[i][0],bw,G.g[i][1]));LD.forEach((e,i)=>mettre(e,W-bw,G.d[i][0],bw,G.d[i][1]));
+    const ht=tel?52:H*.1;mettre(TG,0,G.g[0][0]-ht-10,bw*1.2,ht);mettre(TD,W-bw*1.2,G.d[0][0]-ht-10,bw*1.2,ht);mettre(PIED,W/2-100,yT+hC+10,200,90);}
+  $('#trou').style.top=H*(tel?.42:.37)+'px';
+  // les 749 mesures, une par point
+  const n=749,zx=tel?20:m,zy=tel?84:H*.1,zl=W-(tel?40:2*m),zh=tel?H*.40:H*.43,pas=Math.sqrt(zl*zh/n),co=Math.floor(zl/pas),pp=zl/co;g=11;pts=Array.from({length:n},(_,i)=>[zx+(i%co+.5)*pp,zy+(Math.floor(i/co)+.5)*pp,al(),al()]);pts.r=pp*.31;
+}
+const zoom=p=>doux(seg(p,5.3,6.05));
+function mur(p){// la caméra quitte le mur de face, tourne et longe la rue ; les affiches se décollent à son passage
+  const u=doux(seg(p,.35,1.55)),f=u*Math.PI/2,cz=mix(P,CZ,u),x=mix(W/2,XE-P,doux(seg(p,.7,3.05))),ga=GAP+(1-doux(seg(p,.55,1.6)))*W*2.2,la=p<3.3;
+  if(rue._v!==la){rue._v=la;rue.style.visibility=la?'visible':'hidden';for(const q of PANS)q.v=null;}
+  if(la){cam.style.transform=`translateZ(${P.toFixed(1)}px) rotateY(${(f*57.29578).toFixed(3)}deg) translate3d(${(W/2-x).toFixed(1)}px,0,${(-cz).toFixed(1)}px)`;
+    const ouvre=seg(p,.75,1.5);for(const q of PANS){const bout=(q.i+1)*W,voir=(q.c?p>.6:true)&&(p<1.5||bout>x+CZ*1.2)&&(p>.3||(!q.i&&!q.c));if(q.v!==voir){q.v=voir;q.e.style.visibility=voir?'inherit':'hidden';}
+      if(!voir)continue;if(q.c)q.e.style.transform=`translate3d(${(W*q.i).toFixed(1)}px,0,${ga.toFixed(1)}px) rotateY(180deg)`;
+      for(const o of q.a){const d=(o.x-x)/W,t=ouvre*seg(d,1.95-o.h*.55,1.05-o.h*.55);if(t!==o.t){o.t=t;o.f.style.transform=`translate3d(${(o.s*t).toFixed(1)}px,${(t*t*H*.95).toFixed(1)}px,0) rotate(${(o.r+o.s*.9*t).toFixed(2)}deg)`;o.f.style.opacity=(1-seg(t,.62,1)).toFixed(2);}}}}
+  // le palais : au loin dans l'axe, puis sous la phrase, puis tout petit en haut de l'arbre
+  const dx=XE-x,s1=dx*Math.cos(f),prof=dx*Math.sin(f)+cz*Math.cos(f);let s=Math.min(3,P/Math.max(prof,1)),X=s1*s,Y=-.09*hI*s;
+  const pose=doux(seg(p,2.5,3.1)),yF=H*(tel?.33:.37)-H/2+hI/2;Y=mix(Y,yF,pose);
+  const r=doux(seg(p,3.8,4.5)),e=zoom(p-DEC),Z=G.ZM**e,hP=G.cw*hI/wI;s=mix(s,G.cw/wI,r)*Z;X=mix(X,0,r);Y=mix(Y,G.fy+(G.yT-.2*hP-G.fy)*Z-H/2,r);const cl=(30*r).toFixed(1);if(palais._c!==cl){palais._c=cl;palais.style.clipPath=+cl?`inset(0 0 ${cl}% 0)`:'';}
+  const op=(p<.45?0:1)*(1-seg(e,.04,.3));palais.style.opacity=op.toFixed(3);palais.style.visibility=op?'visible':'hidden';if(op)palais.style.transform=`translate3d(${(W/2-wI/2+X).toFixed(1)}px,${(H/2-hI/2+Y).toFixed(1)}px,0) scale(${s.toFixed(4)})`;}
+// Un ruban entre un bloc et la colonne, révélé dans le sens du courant ; les hachures disent « hors des trois blocs ».
+function ruban(x0,y0,x1,y1,h,c,av,ray){if(av<=0)return;const xm=(x0+x1)/2;cx.save();cx.beginPath();cx.rect(x0,0,(x1-x0)*av,H);cx.clip();cx.beginPath();cx.moveTo(x0,y0);cx.bezierCurveTo(xm,y0,xm,y1,x1,y1);cx.lineTo(x1,y1+h);cx.bezierCurveTo(xm,y1+h,xm,y0+h,x0,y0+h);cx.closePath();
+  if(ray){cx.clip();cx.strokeStyle=c;cx.lineWidth=3;cx.beginPath();const a=Math.min(y0,y1),b=Math.max(y0,y1)+h;for(let x=x0-(b-a);x<x1;x+=8){cx.moveTo(x,b);cx.lineTo(x+b-a,a);}cx.stroke();}else{cx.fillStyle=c;cx.fill();}cx.restore();}
+function couler(p,al){const g=G,e=fixe?0:zoom(p),Z=g.ZM**e,x0=(W-g.cw)/2,x1=x0+g.cw,bord=tel?1.5:2,t=fixe?0:doux(seg(p,6.25,6.95)),a=plus(seg(p,3.2,3.55)),b=doux(seg(p,3.45,4.05)),c=doux(seg(p,3.95,4.5)),d=plus(seg(p,4.3,4.6)),nv=seg(p,3.95,4.35);
+  cx.save();cx.globalAlpha=al;cx.translate(W/2,g.fy);cx.scale(Z,Z);cx.translate(-W/2,-g.fy);
+  if(e<.98){let y=g.yT;REC.forEach((r,i)=>{const o=g.g[i];ruban(g.bw-1,o[0],x0,y,o[2],BC,b,i===3);y+=o[2];const x=-(1-a)*g.bw;if(i===3){cx.strokeStyle=BLEU;cx.lineWidth=bord;cx.strokeRect(x-4,o[0],g.bw+4,o[1]);}else{cx.fillStyle=BLEU;cx.fillRect(x-1,o[0],g.bw+1,o[1]);}});
+    y=g.yT;DEP.forEach((r,i)=>{const o=g.d[i],bx=W-g.bw*d;ruban(x1,y,W-g.bw+1,o[0],o[2],RC,c,i===3);y+=o[2];if(i===3){cx.strokeStyle=ROUGE;cx.lineWidth=bord;cx.strokeRect(bx,o[0],g.bw+4,o[1]);}else{cx.fillStyle=ROUGE;cx.fillRect(bx,o[0],g.bw+1,o[1]);}});}
+  cx.fillStyle='#fff';cx.globalAlpha=al*seg(p,3.2,3.5);cx.fillRect(x0,g.yT,g.cw,g.hC);cx.globalAlpha=al;cx.fillStyle=BC;cx.fillRect(x0,g.yT,g.cw,RECU*g.k*nv);cx.fillStyle=BLEU;if(t>0)cx.fillRect(x0,g.y0,g.cw,PLUS*g.k*t);cx.restore();
+  // le trou, hachuré à l'échelle de l'écran pour rester net
+  const X=x=>W/2+(x-W/2)*Z,Y=y=>g.fy+(y-g.fy)*Z,hx=X(x0),hw=g.cw*Z,hy=Y(g.y0+PLUS*g.k*t),hb=Y(g.yT+g.hC),v=seg(p,4.4,4.75);cx.save();cx.globalAlpha=al*v*mix(1,.2,e);cx.beginPath();cx.rect(Math.max(0,hx),hy,Math.min(W,hw),hb-hy);cx.clip();cx.strokeStyle=BLEU;cx.lineWidth=mix(1.6,5,e);cx.beginPath();const pas=mix(7,44,e),h=hb-hy,xg=Math.max(-pas,hx);for(let x=xg-Math.ceil(h/pas)*pas;x<Math.min(W,hx+hw);x+=pas){cx.moveTo(x,hb);cx.lineTo(x+h,hy);}cx.stroke();cx.restore();
+  cx.globalAlpha=al*seg(p,3.2,3.5);cx.strokeStyle=BLEU;cx.lineWidth=mix(bord,6,e);cx.strokeRect(hx,Y(g.yT),hw,g.hC*Z);cx.globalAlpha=1;
+  const n=fr(143.7-PLUS*t),q=t>=1?'110':fr(99.8+PLUS*t);if(elS._t!==n+q){elS._t=n+q;elS.textContent=n;elT.textContent=q;}}
+function peindre(p0){cx.fillStyle=PAPIER;cx.fillRect(0,0,W,H);if(!fixe)mur(p0);else PANS[0].a.forEach(o=>o.f.style.transform=`rotate(${o.r}deg)`);const p=p0-DEC;
+  // le débit se remplit, puis on plonge dans ce qui manque
+  const part=doux(seg(p,7.3,7.75)),vis=p>3.15&&part<1;if(vis)couler(p,1-part);
+  {const o=vis?1-seg(zoom(p),0,.12):0;if(o||debit._o!==0){debit._o=o;const m=(e,a,b)=>e.style.opacity=(o*seg(p,a,b)).toFixed(3);LG.forEach((e,i)=>m(e,3.45+i*.05,3.7+i*.05));m(TG,3.5,3.8);LD.forEach((e,i)=>m(e,4.35+i*.05,4.6+i*.05));m(TD,4.35,4.65);m(PIED,4.6,4.9);}}
+  suiteDe(p-.8);
+}
+function suiteDe(p){
+  // les mesures, point par point ; celles qu'on n'a pas pu vérifier se vident
+  if(p>6.7&&p<10.3){const r=pts.r,sort=doux(seg(p,9.7,10.25)),vide=seg(p,8.1,9.4)*351;cx.lineWidth=Math.max(1.2,r*.24);
+    for(let i=0;i<749;i++){const q=pts[i],a=6.75+q[2]*.75,e=plus(seg(p,a,a+.45));if(e<=0||sort>=1)continue;const y=mix(q[1]-H*.5*(.4+q[3]),q[1],e)-sort*H*.12,v=i>=398&&i-398<vide;cx.globalAlpha=e*(1-sort);cx.beginPath();cx.arc(q[0],y,v?r*.82:r,0,6.2832);if(v){cx.strokeStyle='#8E8EC8';cx.stroke();}else{cx.fillStyle=ENCRE;cx.fill();}}cx.globalAlpha=1;}
+  // l'outil lui-même monte sous le titre et se déplie
+  if(p>10){const m=doux(seg(p,10,10.8)),f=ecr.prendre(seg(p,10.5,11.8)*19),y=mix(H*1.05,tel?H*.4:H*.27,m);if(f){if(tel)couvrir(f,0,y,W,H*.6,mix(.5,.06,doux(seg(p,10.9,11.3))),0,1);else{const w=W*.936,x=W*.032;cx.save();cx.beginPath();cx.rect(x,y,w,H);cx.clip();cx.drawImage(f,x,y,w,w*f.height/f.width);cx.restore();}}}
+}
+partir();
+</script></body></html>

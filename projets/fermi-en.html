@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fermi</title><meta name="description" content="Local AI studio: video, motion and images">
+<style>:root{--a:#120B02;--b:#C4840A;--c:#FFF0B4;--e:#4A3004}
+@font-face{font-family:"Archivo";src:url(../polices/archivo-latin.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:block}
+*,*::before,*::after{box-sizing:border-box}
+html{color-scheme:dark;-webkit-text-size-adjust:100%;scrollbar-width:none}html::-webkit-scrollbar{display:none}
+body{margin:0;background:#0E1318;color:#ECE9E1;font:400 18px/1.4 "Archivo",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,dt{margin:0;padding:0;font-weight:inherit}ul{list-style:none}a{color:inherit;text-decoration:none}img{display:block}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid #F0B02E;outline-offset:6px}
+.large{font-weight:430;font-stretch:125%;letter-spacing:-.05em;line-height:.94}
+.scene{position:relative}
+.plateau{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.plateau img{-webkit-user-drag:none}
+.porte,.monde,.dessus{position:absolute;inset:0}.porte{overflow:hidden;overflow:clip;will-change:transform;background:var(--a)}.monde{will-change:transform}
+.contre{position:absolute;inset:0;will-change:transform}
+.dessus{pointer-events:none}.dessus a,.dessus button{pointer-events:auto}
+.photo{position:absolute;will-change:transform}
+.grain{position:absolute;inset:0;background:url(img/fermi/grain.png) 0 0/256px;pointer-events:none}
+.nuit{position:absolute;inset:0;background:linear-gradient(rgba(6,9,12,.62),rgba(6,9,12,.1) 42%,rgba(6,9,12,0) 62%,rgba(6,9,12,.7));pointer-events:none}
+/* carte fermée, reprise de l'accueil */
+.voisines{position:absolute;inset:0;perspective:1500px;perspective-origin:50% var(--cy);pointer-events:none}
+.voisines a{position:absolute;left:0;top:0;background:center/cover;will-change:transform}
+.couv{position:absolute;opacity:0;visibility:hidden;will-change:opacity}.couv img{width:100%;height:100%}
+.sous{position:absolute;inset:0;background:center/cover;visibility:hidden}.sous img{width:100%;height:100%;object-fit:cover}.sous~.porte,.sous~.dessus{will-change:transform,opacity}
+.tete{position:absolute;inset:0 0 auto;height:64px;z-index:5;display:flex;align-items:center;gap:26px;padding:0 clamp(16px,2.2vw,32px);font-size:16px;font-weight:600}.tete a{min-height:44px;display:inline-flex;align-items:center}.tete a:first-child{margin-right:auto}
+.accueil{position:absolute;left:clamp(16px,2.2vw,32px);right:16px;top:78px;font-size:clamp(33px,4.1vw,66px);line-height:1;pointer-events:none}
+.fermee{position:absolute;left:0;top:0;z-index:4;color:#fff;container-type:inline-size;will-change:transform}
+.fermee>*{position:absolute}.f-n{left:5.5%;top:4.2%;font-size:27cqw;line-height:.8;font-weight:640;letter-spacing:-.055em}
+.f-u{left:6%;top:24.5%;width:44%;font-size:max(12px,4.3cqw);line-height:1.2;font-weight:600}
+.f-c{right:6%;top:4.6%;font-size:max(12px,3.9cqw);line-height:1.2;font-weight:600;letter-spacing:.02em}
+.barres{right:6%;top:9.4%;width:25%;height:4.6%;fill:currentColor;shape-rendering:crispEdges}
+.f-p{left:6%;top:30.5%;width:62%;font-size:max(12px,3.9cqw);line-height:1.25}
+.f-nom{left:5.6%;right:24%;bottom:6.5%;font-size:max(20px,8.6cqw);line-height:1.02;font-weight:640;letter-spacing:-.02em}
+.f-s{right:6%;bottom:5%;width:20%;aspect-ratio:1;padding:3.4%;background:linear-gradient(currentColor,currentColor) 0 0/9px 1.5px,linear-gradient(currentColor,currentColor) 0 0/1.5px 9px,linear-gradient(currentColor,currentColor) 100% 0/9px 1.5px,linear-gradient(currentColor,currentColor) 100% 0/1.5px 9px,linear-gradient(currentColor,currentColor) 0 100%/9px 1.5px,linear-gradient(currentColor,currentColor) 0 100%/1.5px 9px,linear-gradient(currentColor,currentColor) 100% 100%/9px 1.5px,linear-gradient(currentColor,currentColor) 100% 100%/1.5px 9px;background-repeat:no-repeat}
+.f-s svg{display:block;width:100%;height:100%;fill:#fff}.f-s .m{opacity:.72}.f-s .f{opacity:.45}.f-s .l{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+/* mêmes repères que sur l'accueil */
+.voisines a{font-style:normal;color:#fff;container-type:inline-size}.voisines b,.voisines span{position:absolute;left:5.5%;font-weight:640}.voisines b{top:4.2%;font-size:27cqw;line-height:.8;letter-spacing:-.055em}.voisines span{bottom:6.5%;right:24%;font-size:8.6cqw;line-height:1.02;letter-spacing:-.02em}
+/* croix chromée : 30 px visibles, 44 px de zone, révélée à l'approche */
+.croix{position:absolute;right:clamp(10px,1.6vw,24px);top:14px;width:44px;height:44px;z-index:9;opacity:.14}
+.croix:focus-visible{opacity:1!important}@media(pointer:coarse){.croix{opacity:.5}}
+.croix i{position:absolute;left:7px;top:20.5px;width:30px;height:3px;border-radius:2px;background:linear-gradient(90deg,#8d949a,#fff 22%,#6b7278 46%,#f4f6f7 64%,#9aa1a7);transform:rotate(45deg)}.croix i+i{transform:rotate(-45deg)}
+.ic{display:block;aspect-ratio:1}
+/* sans mouvement : une vue fixe, puis les projets en clair */
+.liste{display:none;padding:48px clamp(16px,4vw,64px) 80px}.calme .liste{display:block}.liste h2{font-size:clamp(40px,5vw,76px)}.liste p{max-width:44ch;margin-top:14px;font-size:20px}
+.liste ul{display:flex;flex-wrap:wrap;gap:36px;margin-top:36px}.liste li a{display:grid;grid-template-columns:110px minmax(0,260px);gap:0 20px;align-items:center}.liste b{font-size:24px;font-weight:600;letter-spacing:-.02em;display:block}
+.calme .plateau{position:relative}.calme .plateau .fermee,.calme .plateau .voisines,.calme .plateau .accueil{display:none}
+.porte{background:#1A0F02}
+.lampe{position:absolute;inset:0;background:radial-gradient(62% 72% at 50% 46%,#FFFDF2,#FFF1C2 55%,#F3C766 88%,#D9992B);will-change:opacity}
+.sombre{position:absolute;inset:0;background:radial-gradient(70% 70% at 60% 40%,#3B2404,#160C01 75%);will-change:opacity}
+.vue{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;overflow:hidden;background:#8a5512}.vue img{position:absolute;inset:0;width:100%;height:100%;will-change:opacity}
+.f{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,opacity;background:url(img/fermi/s24.webp) 0 0/600% 400%}
+.titre{position:absolute;left:clamp(16px,2.2vw,32px);bottom:clamp(20px,5vh,54px);font-size:clamp(90px,17.5vw,290px);line-height:.8;color:#2E1A00;will-change:transform}
+.prix{position:absolute;left:clamp(16px,2.2vw,32px);top:0;color:#2E1A00;will-change:transform;white-space:nowrap}.prix b{display:block;font-size:var(--p,11.4vw);line-height:.8;margin-left:-.05em;font-variant-numeric:tabular-nums}.prix span{display:block;font-size:clamp(22px,2.7vw,44px);font-weight:520;letter-spacing:-.025em;margin-top:.7em}
+.avant{position:absolute;right:clamp(16px,2.2vw,32px);bottom:clamp(20px,5vh,54px);max-width:12em;font-size:clamp(24px,2.7vw,44px);letter-spacing:-.025em;line-height:1.08;font-weight:520;color:#2E1A00;text-align:right;text-wrap:balance}
+.demo{position:absolute;left:0;top:0;font-size:15px;font-weight:520;color:#2E1A00}
+.sim{position:absolute;left:clamp(16px,2.2vw,32px);bottom:clamp(26px,6.5vh,64px);max-width:8.4em;font-size:clamp(52px,9vw,148px);line-height:.88;color:#FFEA9C;will-change:transform}
+.outil{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}.outil img{width:100%;height:auto}
+.nb{position:absolute;left:clamp(16px,2.2vw,32px);right:clamp(16px,2.2vw,32px);bottom:clamp(20px,5vh,50px);display:flex;justify-content:space-between;align-items:flex-end;color:#FFEA9C;gap:20px}.nb li{display:flex;align-items:flex-end;gap:16px}.nb b{font-size:clamp(60px,9.4vw,156px);line-height:.76}.nb span{font-size:clamp(17px,1.5vw,24px);line-height:1.15;max-width:7.5em;color:#FFF6DD}
+@media(max-width:799px){.titre{font-size:30vw}.prix b{font-size:calc(var(--p,11.4vw)*1.62)}.avant{right:16px;left:16px;text-align:left;max-width:none;bottom:6vh}.sim{font-size:15.4vw}.nb{display:block}.nb li{margin-top:22px;gap:14px}.nb b{font-size:22vw}.nb span{font-size:18px;max-width:none}}
+.sous{background:#0E1318}.sous i{position:absolute;left:50%;top:51.5%;width:min(25vw,40vh);aspect-ratio:1/1.34;transform:translate(-50%,-50%);background:url(img/fermi/carte.webp) center/cover}@media(max-width:799px){.sous i{top:52%;width:min(66vw,31vh)}}
+</style></head><body>
+<main><section class="scene"><div class="plateau">
+<div class="sous"><i></i></div><div class="porte"><div class="contre"><div class="monde"><div class="sombre"></div><div class="lampe"></div>
+<i class="f" style="background-position:0% 0.000%"></i><i class="f" style="background-position:20% 0.000%"></i><i class="f" style="background-position:40% 0.000%"></i><i class="f" style="background-position:60% 0.000%"></i><i class="f" style="background-position:80% 0.000%"></i><i class="f" style="background-position:100% 0.000%"></i><i class="f" style="background-position:0% 33.333%"></i><i class="f" style="background-position:20% 33.333%"></i><i class="f" style="background-position:40% 33.333%"></i><i class="f" style="background-position:60% 33.333%"></i><i class="f" style="background-position:80% 33.333%"></i><i class="f" style="background-position:100% 33.333%"></i><i class="f" style="background-position:0% 66.667%"></i><i class="f" style="background-position:20% 66.667%"></i><i class="f" style="background-position:40% 66.667%"></i><i class="f" style="background-position:60% 66.667%"></i><i class="f" style="background-position:80% 66.667%"></i><i class="f" style="background-position:100% 66.667%"></i><i class="f" style="background-position:0% 100.000%"></i><i class="f" style="background-position:20% 100.000%"></i><i class="f" style="background-position:40% 100.000%"></i><i class="f" style="background-position:60% 100.000%"></i><i class="f" style="background-position:80% 100.000%"></i><i class="f" style="background-position:100% 100.000%"></i>
+<div class="vue"><img decoding="sync" src="img/fermi/n0.webp" alt=""><img decoding="sync" src="img/fermi/n1.webp" alt=""><img decoding="sync" src="img/fermi/n2.webp" alt=""><img decoding="sync" src="img/fermi/n3.webp" alt=""><img decoding="sync" src="img/fermi/n4.webp" alt=""><img decoding="sync" src="img/fermi/n5.webp" alt=""><img decoding="sync" src="img/fermi/n6.webp" alt=""><img decoding="sync" src="img/fermi/n7.webp" alt=""><img decoding="sync" src="img/fermi/n8.webp" alt="An armchair emerging from noise"></div>
+<div class="outil"><img src="../medias/fermi.jpg" alt="Fermi's image studio, in simulation mode"></div>
+</div></div><i class="grain"></i></div>
+<div class="dessus"><h1 class="titre large">Fermi</h1>
+<p class="prix"><b class="large">0.035</b><span>dollars per image</span></p>
+<p class="prix" style="--p:12.2vw"><b class="large">1.164</b><span>dollars per second of video</span></p>
+<p class="avant">Know the price before you run.</p>
+<p class="sim large">Try everything for free.</p>
+<p class="demo">Demo</p>
+<ul class="nb"><li><b class="large">19</b><span>tools: image, video, audio</span></li><li><b class="large">99</b><span>pages</span></li><li><b class="large">0</b><span>dependencies</span></li></ul>
+</div>
+<button type="button" class="croix" aria-label="Close the project"><i></i><i></i></button></div></section>
+<section class="liste"><h2 class="large">Fermi</h2><p>A video and image studio: one interface to drive several AI models.</p><ul><li><a href="../en.html#theme-trois"><img class="ic" src="../icones/fermi.webp" alt="" width="110"><span><b>Fermi</b>Local AI studio: video, motion and images</span></a></li></ul></section></main>
+<script>(()=>{/* Le défilement natif est la seule horloge : chaque image est une fonction de sa position. rAF ne tourne que tant que la position change. */
+const bor=(x,a=0,b=1)=>x<a?a:x>b?b:x,mel=(a,b,t)=>a+(b-a)*t,lis=(a,b,x)=>{x=bor((x-a)/(b-a));return x*x*(3-2*x)},dou=t=>{t=bor(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2},sor=t=>1-Math.pow(1-bor(t),3),cloche=(a,b,c,d,x)=>lis(a,b,x)*(1-lis(c,d,x));
+const q=(s,c=document)=>c.querySelector(s),qq=(s,c=document)=>[...c.querySelectorAll(s)];
+const op=(e,o)=>{o=o<.004?0:o>.996?1:o;if(e._o===o)return;e._o=o;e.style.opacity=o;e.style.visibility=o?'visible':'hidden'};
+const tr=(e,x,y,s=1,r=0,plus='')=>{e.style.transform=`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) rotate(${r.toFixed(3)}deg) scale(${s.toFixed(5)}) ${plus}`};
+function Carte(P){
+ const R=document.documentElement,scene=q('.scene'),pl=q('.plateau'),porte=q('.porte'),contre=q('.contre'),monde=q('.monde'),ferm=q('.fermee'),nuit=q('.nuit'),tete=q('.tete'),acc=q('.accueil'),vois=q('.voisines'),vs=qq('.voisines a'),couv=q('.couv'),sous=q('.sous'),croix=q('.croix'),photo=q('.photo'),dessus=q('.dessus');
+ const M={W:0,H:0,petit:false,k:1,px:0,py:0},O=P.projet?0:1.05,S=P.projet?.95:1.05,F=O+P.longueur;let parti=false;let pos=0,anim=0,der=0,saut=null,calme=false,w0,h0,cy,k0,fait=NaN;
+ function mesurer(){
+  const W=M.W=pl.clientWidth,H=M.H=pl.clientHeight,p=M.petit=W<800;w0=p?Math.min(W*.66,H*.31):Math.min(W*.25,H*.4);h0=w0*1.34;cy=H*(p?.52:.515);
+  if(photo){const f=(p&&P.foyerPetit)||P.foyer||{},pw=Math.max(W,H*.869)*(f.z||1),ph=pw/.869;M.k=pw/869;M.px=bor((f.vx??.5)*W-(f.x??434)*M.k,W-pw,0);M.py=bor((f.vy??.5)*H-(f.y??500)*M.k,H-ph,0);
+   photo.style.cssText=`left:${M.px}px;top:${M.py}px;width:${pw}px;height:${ph}px`;k0=h0/ph;M.pw=pw;M.ph=ph;if(couv)couv.style.cssText=photo.style.cssText}
+  if(ferm){ferm.style.width=w0+'px';ferm.style.height=h0+'px';vois.style.setProperty('--cy',cy+'px');vs.forEach(e=>{e.style.width=w0+'px';e.style.height=h0+'px'})}
+  P.mesurer&&P.mesurer(M);
+  if(!calme)scene.style.height=((F+S+1)*H)+'px';else scene.style.height='';
+ }
+ function ouvrir(t){ /* fenêtre : l'extérieur s'agrandit, l'intérieur se contre-échelonne ; uniquement des transform */
+  const {W,H}=M,e=dou(t),w=mel(w0,W,e),h=mel(h0,H,e),y=mel(cy,H/2,e);
+  porte.style.transform=`translate3d(0,${y-H/2}px,0) scale(${w/W},${h/H})`;contre.style.transform=`scale(${W/w},${H/h})`;
+  /* la photo couvre toujours la fenêtre */
+  const s=Math.max(Math.exp(mel(Math.log(k0),0,e)),w/M.pw,h/M.ph),cx=M.px+M.pw/2-W/2,cY=M.py+M.ph/2-H/2,bx=Math.max(0,(s*M.pw-w)/2),by=Math.max(0,(s*M.ph-h)/2);
+  monde.style.transform=`translate3d(${bor(cx*e,-bx,bx)-s*cx}px,${bor(cY*e,-by,by)-s*cY}px,0) scale(${s})`;croix.style.visibility=t>.45?'visible':'hidden';
+  op(nuit,1-e);op(ferm,1-lis(.12,.5,t));tr(ferm,W/2-w0/2,y-h0/2-lis(0,1,t)*H*.06,1);ferm.style.pointerEvents=t>.3?'none':'';vois.style.pointerEvents=t>.05?'none':'auto';
+  op(acc,1-lis(.05,.45,t));op(tete,1-lis(.05,.45,t));op(vois,1-lis(.35,.8,t));
+  if(t<.8){const RA=w0*1.1/.3;vs.forEach(v=>{const d=+v.dataset.d*(1+e*.9),f=d*.3;v.style.transform=`translate3d(${W/2+Math.sin(f)*RA-w0/2}px,${cy-h0/2}px,${RA*(1-Math.cos(f))*.9}px) rotateY(${-f*1.05}rad)`})}
+ }
+ /* au bout, on ressort par où l'on est entré : le projet rentre dans sa carte, la carte rentre dans le menu */
+ function poser(y){const u=y/M.H,x=calme?0:bor((u-F)/S);
+  if(P.projet){const e=dou(x),s=mel(1,.24,e),m=`translate3d(${((P.case||.5)-.5)*M.W*e}px,${-M.H*.06*e}px,0) scale(${s})`;porte.style.transform=dessus.style.transform=m;op(porte,1-lis(.72,1,x));op(dessus,1-lis(.55,.85,x));sous.style.visibility=x>0?'visible':'hidden';croix.style.visibility=x>.02?'hidden':'visible';
+   if(x>.992&&!parti){parti=true;location.replace(P.retour)}}
+  else{const t=x>0?1-x:bor(u/O);ouvrir(t);op(couv,x>0?lis(0,.42,x):0);op(dessus,lis(x>0?.72:.9,1,t));const ina=t<.9;if(dessus._i!==ina){dessus._i=ina;dessus.inert=ina}}
+  P.poser(bor(u-O,0,P.longueur),M,bor(u/O))}
+ function image(t){anim=0;const dt=Math.min(.05,(t-(der||t-16))/1000);der=t;const c=scrollY;
+  if(saut){const e=bor((t-saut.t)/saut.d);pos=mel(saut.a,saut.b,dou(e));if(e>=1)saut=null}else{pos+=(c-pos)*(1-Math.exp(-dt*12));if(Math.abs(c-pos)<.3)pos=c}
+  if(pos!==fait){poser(pos);fait=pos}
+  if(saut||pos!==c)anim=requestAnimationFrame(image);else der=0}
+ const lancer=()=>{if(!anim&&!calme)anim=requestAnimationFrame(image)};
+ const arrets=P.projet?[...P.arrets,P.longueur+S]:[-O,...P.arrets,P.longueur+S],Y=i=>Math.round((O+arrets[i])*M.H);
+ const vers=y=>{const n=performance.now();saut={t:n,a:pos,b:y,d:bor(420+Math.abs(y-pos)/M.H*420,420,1500)};scrollTo({top:y,behavior:'instant'});lancer()};
+ const aller=i=>vers(Y(bor(i,0,arrets.length-1)));
+ const rang=()=>{let k=0;arrets.forEach((a,i)=>{if((saut?saut.b:scrollY)>=Y(i)-4)k=i});return k};
+ addEventListener('scroll',lancer,{passive:true});
+ for(const e of ['wheel','touchstart'])addEventListener(e,()=>{if(saut&&performance.now()-saut.t>120){scrollTo({top:pos,behavior:'instant'});saut=null}},{passive:true});
+ pl.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)*1.2){e.preventDefault();if(!calme)scrollBy({top:e.deltaX,behavior:'instant'})}},{passive:false});
+ let g=null;pl.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')g={id:e.pointerId,x:e.clientX}});addEventListener('pointermove',e=>{if(g&&e.pointerId===g.id&&!calme){scrollBy({top:(g.x-e.clientX)*1.8,behavior:'instant'});g.x=e.clientX}},{passive:true});for(const n of ['pointerup','pointercancel'])addEventListener(n,()=>g=null);
+ addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||calme)return;const k=e.key;if(k==='Escape'){e.preventDefault();fermer();return}
+  const s=/^(ArrowDown|ArrowRight|PageDown)$/.test(k)?1:/^(ArrowUp|ArrowLeft|PageUp)$/.test(k)?-1:0;if(!s)return;e.preventDefault();const r=rang();aller(s<0&&(saut?saut.b:scrollY)>Y(r)+20?r:r+s)});
+ const fermer=()=>{if(P.projet||calme){location.href=P.projet?P.retour:'../en.html';return}vers(scrollY/M.H>O+P.longueur*.5?Y(arrets.length-1):0)};
+ croix.addEventListener('click',fermer);
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=croix.getBoundingClientRect(),d=Math.hypot(e.clientX-r.x-22,e.clientY-r.y-22);croix.style.opacity=mel(1,.14,bor((d-40)/110))},{passive:true});
+ if(ferm)ferm.addEventListener('click',e=>{e.preventDefault();if(scrollY>M.H*2){pos=0;scrollTo({top:0,behavior:'instant'})}aller(1)});
+ qq('[data-arret]').forEach(a=>a.addEventListener('focus',()=>{if(a.matches(':focus-visible')&&!calme)aller(+a.dataset.arret+(P.projet?0:1))}));
+ let vu0=0;const mq=matchMedia('(prefers-reduced-motion: reduce)');
+ function regime(){calme=mq.matches;R.classList.toggle('calme',calme);cancelAnimationFrame(anim);anim=0;saut=null;mesurer();fait=NaN;if(location.hash==='#fin'&&!calme&&!P.projet&&!vu0){vu0=1;scrollTo({top:F*M.H,behavior:'instant'})}pos=scrollY;if(calme)poser((O+P.calme)*M.H);else{poser(pos);fait=pos;lancer()}}
+ mq.addEventListener('change',regime);
+ let lw=0,rz=0;addEventListener('resize',()=>{if(innerWidth===lw&&pl.clientHeight===M.H)return;clearTimeout(rz);rz=setTimeout(()=>{const u=scrollY/M.H;lw=innerWidth;mesurer();if(calme)poser((O+P.calme)*M.H);else{scrollTo({top:u*M.H,behavior:'instant'});pos=scrollY;poser(pos);fait=pos}},90)});
+ history.scrollRestoration='manual';lw=innerWidth;const prets=P.images?Promise.all(P.images.map(i=>i.decode().catch(()=>{}))):Promise.resolve();
+ regime();(document.fonts?document.fonts.ready:Promise.resolve()).then(regime);prets.then(()=>{fait=NaN;calme?poser((O+P.calme)*M.H):lancer()});
+ window.__c={get u(){return pos/M.H-O},get repos(){return !anim},aller,arrets,O,M,redessiner:()=>{fait=NaN;calme?poser((O+P.calme)*M.H):lancer()}};return M}
+
+/* La table lumineuse. Le prix est posé avant l'image ; l'image sort du bruit avec le geste ; puis elle devient la première d'une seconde ; puis on éteint la lampe. */
+const lampe=q('.lampe'),vue=q('.vue'),nv=qq('.vue img'),fs=qq('.f'),titre=q('.titre'),[p1,p2]=qq('.prix'),avant=q('.avant'),sim=q('.sim'),outil=q('.outil'),nb=q('.nb'),demo=q('.demo');
+Carte({projet:true,retour:'../en.html#theme-trois',case:.5,longueur:5.4,arrets:[0,1.5,3,4.05,5.4],calme:1.5,images:[...nv,q('.outil img')],
+ mesurer(M){const {W,H,petit}=M;M.a=petit?[16,H*.25,W-32]:[W-W*.022-Math.min(W*.6,H*1.02),H*.085,Math.min(W*.6,H*1.02)];
+  const c=petit?4:6,l=petit?6:4,g=petit?6:12,w=petit?(W-32-g*(c-1))/c:Math.min((W*.57-g*(c-1))/c,(H*.78-g*3)/4*1.5);M.c=c;M.g=g;M.w=w;M.h=w/1.5;M.x=petit?16:W-32-(w*c+g*(c-1));M.y=petit?H*.3:(H*.86-(M.h*l+g*(l-1)))/2;
+  vue.style.width=M.a[2]+'px';vue.style.height=M.a[2]/1.5+'px';for(const f of fs){f.style.width=w+'px';f.style.height=M.h+'px'}outil.style.width=W+'px'},
+ poser(u,M){const {W,H,petit}=M,[ax,ay,aw]=M.a,b=bor((u-.18)/1.2),n=b*8,r=dou((u-1.75)/.95),off=lis(3.15,3.75,u),fuite=lis(4.15,4.9,u);
+  /* neuf états du bruit, fondus deux à deux */
+  const i=Math.min(7,n|0);nv.forEach((e,j)=>op(e,j===i?1:j===i+1?n-i:0));
+  const s=mel(1,M.w/aw,r),y0=ay+(1-lis(0,1,u))*0;tr(vue,mel(ax,M.x,r),mel(y0,M.y,r)-fuite*H*1.1,s);op(vue,1-lis(2.62,2.7,u));
+  fs.forEach((f,j)=>{const x=M.x+(j%M.c)*(M.w+M.g),y=M.y+Math.floor(j/M.c)*(M.h+M.g),a=2.05+j*.034,o=lis(a,a+.16,u),v=1-lis(3.1+((j*7)%24)*.022,3.35+((j*7)%24)*.022,u);
+   op(f,j===0?lis(2.6,2.62,u)*mel(.16,1,v):o*mel(.16,1,v));tr(f,x+(1-o)*M.w*.35,y-fuite*H*1.1*(1+(j%M.c)*.05),1)});
+  op(demo,1-lis(1.75,1.95,u));tr(demo,petit?ax:ax+aw-demo.offsetWidth,ay+aw/1.5+10);op(lampe,1-off);op(titre,1-lis(.3,.75,u));titre.style.transform=`translate3d(${-lis(.1,.9,u)*W*.08}px,0,0)`;
+  const yp=petit?H*.085:H*.12;
+  op(p1,1-lis(1.8,2.05,u));tr(p1,0,yp-lis(1.75,2.2,u)*H*.12);op(p2,lis(2.05,2.35,u)*(1-lis(3.1,3.4,u)));tr(p2,0,yp+(1-lis(2,2.5,u))*H*.14-lis(3.1,3.5,u)*H*.1);
+  op(avant,lis(.55,.95,u)*(1-lis(2.95,3.2,u)));op(sim,lis(3.45,3.85,u)*(1-lis(4.2,4.5,u)));sim.style.transform=`translate3d(0,${(1-lis(3.4,4,u)-lis(4.15,4.6,u))*H*.12}px,0)`;
+  const t=dou((u-4.2)/1.05),z=petit?1.9:mel(1.12,Math.min(.8,H*.76/(W*.625)),t);op(outil,lis(4.2,4.35,u));tr(outil,petit?-W*.28:W*(1-z)/2,mel(H*1.02,petit?H*.09:H*.025,t),z);op(nb,lis(4.85,5.25,u))}});
+})()</script></body></html>

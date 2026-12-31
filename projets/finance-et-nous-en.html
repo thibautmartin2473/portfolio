@@ -1,0 +1,166 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Finance et Nous</title>
+<style>
+@font-face{font-family:Archivo;src:url(../polices/archivo-latin.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:block}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--nuit);color:var(--encre);font:430 17px/1.4 Archivo,Arial,sans-serif;-webkit-text-size-adjust:100%;scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+body{height:calc(var(--n)*100vh + 100vh);overflow-x:clip}
+.scene{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;contain:strict;--g:clamp(20px,3.2vw,56px)}
+#toile{position:absolute;inset:0;width:100%;height:100%;display:block}
+.grain{position:absolute;inset:0;background:url(img/finance-et-nous/grain.png);opacity:var(--grain,.13);pointer-events:none}
+h1,h2,.gros{font-weight:430;font-stretch:122%;letter-spacing:-.055em;line-height:.92;text-wrap:balance}
+h1{font-size:clamp(54px,10.6vw,186px)}
+h2{font-size:clamp(34px,5vw,88px)}
+.phrase{font-size:clamp(20px,1.95vw,33px);line-height:1.2;letter-spacing:-.025em;text-wrap:balance}
+.petit{font-size:clamp(15px,1.12vw,18px);line-height:1.35;letter-spacing:-.005em}
+.t{position:absolute;opacity:0;will-change:transform,opacity;pointer-events:none}
+.croix{position:fixed;right:10px;top:10px;z-index:50;width:44px;height:44px;display:grid;place-items:center;opacity:.14;transition:opacity .2s;outline-offset:-3px}
+.croix svg{width:30px;height:30px;display:block}
+.croix:focus-visible{opacity:1!important}
+@media(hover:none){.croix{opacity:.5}}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+/* sans mouvement : une image fixe en tête, puis les textes à la suite */
+.fixe body{height:auto}.fixe .scene{position:relative;height:auto;contain:none;overflow:clip;padding-bottom:12vh}
+.fixe #toile{position:relative;height:100vh}
+.fixe .t{position:relative!important;inset:auto!important;opacity:1!important;transform:none!important;width:auto!important;max-width:min(900px,88vw)!important;margin:0 0 8vh var(--g);text-align:left!important}
+.fixe .cache-fixe{display:none!important}
+
+/* barre du navigateur mobile : les textes du bas restent au-dessus */
+html:not(.fixe) .scene>.t{margin-bottom:calc(100lvh - 100svh)}
+
+:root{--nuit:#041A2C;--encre:#EAF6FF;--n:9}
+.scene{touch-action:pan-y}
+.saisir{cursor:ew-resize}
+.une{left:var(--g);top:clamp(54px,9vh,96px);width:min(1300px,92vw)}
+.une .phrase{max-width:25em;margin-top:.9em}
+.solde{left:var(--g);top:clamp(54px,8vh,84px)}
+.solde b{display:block;font-size:clamp(70px,13.4vw,232px);line-height:.86;letter-spacing:-.07em;margin-left:-.035em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.solde span{display:block;margin-top:.7em}
+.creux{transform-origin:0 0;white-space:nowrap}
+.repere{position:absolute;left:0;top:0;will-change:transform}
+.jours{right:var(--g);top:clamp(64px,10vh,96px);width:15em;text-align:right}
+.fictif{right:var(--g);bottom:12px;text-align:right;width:60vw;font-size:13px}
+/* le menu du logiciel : la ligne choisie descend avec le geste */
+.menu{right:var(--g);bottom:clamp(30px,6vh,60px);width:min(620px,41vw);--l:clamp(34px,4.55vh,46px)}
+.menu ul{list-style:none;margin:0;padding:0;position:relative}.menu li{height:var(--l);line-height:var(--l);padding:0 .6em;font-size:clamp(18px,1.55vw,26px);letter-spacing:-.025em;border-top:1px solid rgba(214,240,255,.2);display:flex;justify-content:space-between}
+.menu li span{opacity:.62}.menu i{position:absolute;left:0;top:0;width:100%;height:var(--l);background:#FFC53D;will-change:transform}
+.menu .dessus{position:absolute;inset:0;color:#04233B;clip-path:inset(0 0 100% 0)}.menu .dessus li span{opacity:.8}
+/* le tableau : treize semaines sous la courbe, une colonne se remplit à chaque passage */
+.table{left:0;bottom:40px;width:100%;height:112px;font-size:clamp(14px,1.06vw,18px);line-height:28px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow:hidden}
+.table .noms,.table .col{position:absolute;top:0}.table .noms{left:var(--g);font-weight:520}.table p,.table .noms b,.table .noms span{display:block;height:28px;margin:0}
+.bandes{position:absolute;inset:0;will-change:transform}.table .col{text-align:right;padding-right:12px;box-sizing:border-box;opacity:.0}.table .col.lu{opacity:.78}.table .col.ici{opacity:1}.table .col.ici p:first-child{background:#FFC53D;color:#04233B;margin-right:-6px;padding-right:6px;font-weight:600}
+.table hr{position:absolute;left:0;right:0;height:1px;border:0;margin:0;background:rgba(214,240,255,.2)}
+.egal{left:var(--g);top:clamp(54px,7.4vh,76px);width:92vw}
+.tot{top:calc(28vh + clamp(18px,3.6vh,38px))}
+.tot b{display:block;font-size:clamp(38px,6.9vw,122px);line-height:.9;letter-spacing:-.065em;white-space:nowrap;margin-left:-.03em}
+.tot p{margin-top:1em}
+.tot.g{left:var(--g)}.tot.d{left:calc(50% + var(--g))}.tot.g{color:#04233B}
+.tot dl{display:grid;grid-template-columns:auto auto;justify-content:start;gap:.12em 1.4em;margin-top:1em}.tot dd{text-align:right;font-variant-numeric:tabular-nums}
+.ecran{left:22vw;width:56vw;text-align:center;top:clamp(40px,7.2vh,76px)}.ecran h2{font-size:clamp(30px,3.7vw,64px)}
+.reco{left:22vw;width:56vw;text-align:center;bottom:clamp(28px,5.4vh,56px)}
+.pan{bottom:clamp(28px,5.4vh,56px);width:18vw}
+.pan b{display:block;font-size:clamp(60px,8.4vw,150px);line-height:.84;letter-spacing:-.07em;margin-left:-.04em}
+.pan span{display:block;margin-top:.5em}
+.pan.g{left:1.6vw;color:#04233B}.pan.d{right:.4vw}
+@media(max-width:700px){.jours{top:auto;right:auto;left:20px;bottom:196px;width:88vw;text-align:left;font-size:18px}.fictif{width:88vw;right:20px;font-size:12px}.menu{left:20px;right:20px;width:auto;bottom:70px;--l:38px}.menu li{font-size:18px}.menu li span{display:none}.table{font-size:15px;bottom:44px}.table .noms{left:20px}.solde{top:64px}.tot.g{left:16px}.tot.d{left:calc(50% + 14px)}.tot b{font-size:10.6vw}.tot dl{grid-template-columns:1fr;gap:0}.tot dd{text-align:left;margin-bottom:.45em}
+.ecran{left:20px;width:auto;right:52px;text-align:left}.ecran h2{font-size:38px}.pan{width:43vw}.pan.g{left:20px;color:inherit}.pan.d{right:auto;left:52vw}.pan b{font-size:72px}.pan{bottom:98px}.reco{left:20px;right:20px;width:auto;text-align:left;bottom:34px}}
+.fixe .menu i,.fixe .menu .dessus{display:none}.fixe .table{overflow-x:auto;height:130px;margin-left:0!important;max-width:100%!important}.fixe .table .col:not(.lu):not(.ici){opacity:0!important}
+.fixe .solde,.fixe .creux,.fixe .repere{display:none!important}.fixe .tot.g,.fixe .pan.g{color:inherit}
+</style></head><body data-fixe="4">
+<a class="croix" href="../en.html#theme-finance" aria-label="Close"><svg viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="chr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdfefe"/><stop offset=".34" stop-color="#8b959b"/><stop offset=".52" stop-color="#f4f6f7"/><stop offset=".72" stop-color="#737d83"/><stop offset="1" stop-color="#e8ecee"/></linearGradient></defs><path d="M5 7.200 7.200 5 15 12.800 22.800 5 25 7.200 17.200 15 25 22.800 22.800 25 15 17.200 7.200 25 5 22.800 12.800 15Z" fill="url(#chr)"/></svg></a>
+<main class="scene"><canvas id="toile" aria-hidden="true"></canvas><div class="grain cache-fixe"></div>
+<div class="t une" data-q="0 0 .55 1.05"><h1>Finance et Nous</h1><p class="phrase">Review, audit and improvement of financial management software already sold to clients.</p></div>
+<div class="t menu" data-q="0 0 .72 1.05" data-dy="0"><ul id="menu"></ul></div>
+<div class="t solde" data-q=".9 1.2 4.05 4.4" data-dy="20" aria-hidden="true"><b id="mt">€16,896</b><span class="phrase" id="dt">Cash on 16 November</span></div>
+<div class="repere" aria-hidden="true"><div class="t creux phrase" data-q="1.52 1.62 4 4.25" data-dy="12">Low point</div></div>
+<p class="t jours phrase" data-q="1 1.3 3.95 4.25" data-dy="16">Cash is forecast day by day over 90 days.</p>
+<p class="t fictif petit" data-q="1 1.3 3.9 4.08" data-dy="0">Fictional company and figures, taken from the mock-up.</p><p class="t fictif petit cache-fixe" data-q="5.6 5.8 6.05 6.35" data-dy="0" aria-hidden="true">Fictional company and figures, taken from the mock-up.</p>
+<div class="t table" data-q="1 1.25 3.95 4.1" data-dy="0" id="table"><hr style="top:28px"><hr style="top:56px"><hr style="top:84px"><div class="bandes" id="bandes"></div><div class="noms"><span>Week of</span><span>Money in</span><span>Money out</span><b>Balance</b></div></div>
+<h2 class="t egal" data-q="5.45 5.8 6.1 6.45">The balance sheet balances itself.</h2>
+<div class="t tot g" data-q="5.1 5.5 6.05 6.3"><b>€206,656</b><dl class="petit"><dt>Opening balance</dt><dd>16,896</dd><dt>Money in, 90 days</dt><dd>189,760</dd></dl></div>
+<div class="t tot d" data-q="5.3 5.7 6.05 6.3"><b>€206,656</b><dl class="petit"><dt>Money out</dt><dd>167,883</dd><dt>Closing balance</dt><dd>38,771</dd><dt>Rounding</dt><dd>2</dd></dl></div>
+<div class="t ecran" data-q="6.75 7.15 99 99"><h2>P&amp;L, cash, balance sheet, VAT.</h2></div>
+<p class="t pan g" data-q="6.9 7.3 99 99"><b>202</b><span class="phrase">acceptance scenarios</span></p>
+<p class="t pan d" data-q="7.2 7.6 99 99"><b>537</b><span class="phrase">engine checks</span></p>
+<p class="t reco phrase" data-q="7.9 8.3 99 99">25 recommendations, each tied to a specific screen.</p>
+</main>
+<script>
+// Moteur commun : la position de défilement (en écrans) est la seule horloge. Aucune boucle au repos.
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const borne=(x,a=0,b=1)=>x<a?a:x>b?b:x,mix=(a,b,t)=>a+(b-a)*t,seg=(p,a,b)=>borne((p-a)/(b-a)),doux=t=>t*t*(3-2*t),plus=t=>1-(1-t)**3;
+const fixe=matchMedia('(prefers-reduced-motion:reduce)').matches;if(fixe)document.documentElement.classList.add('fixe');
+const toile=$('#toile'),cx=toile.getContext('2d',{alpha:false});let W=0,H=0,K=1,p=0,cible=0,tourne=0,avant=0,sale=true;
+const textes=$$('.t').map(e=>({e,q:(e.dataset.q||'0 0 99 99').split(' ').map(Number),dy:+(e.dataset.dy??36),o:-1}));
+function placer(){for(const t of textes){const[a,b,c,d]=t.q,o=(b>a?doux(seg(p,a,b)):+(p>=a))*(1-doux(seg(p,c,d))),y=(1-(b>a?seg(p,a,b):1))*t.dy-seg(p,c,d)*t.dy;if(o!==t.o||o>0){t.e.style.opacity=o.toFixed(3);t.e.style.transform=`translate3d(0,${y.toFixed(1)}px,0)`;t.o=o;}}}
+function image(t){const dt=Math.min(64,Math.max(8,t-avant));avant=t;const e=cible-p;p=Math.abs(e)<.0006?cible:p+e*(1-Math.exp(-dt/85));sale=false;if(!fixe)placer();peindre(p);if(p!==cible||sale)tourne=requestAnimationFrame(image);else tourne=0;}
+function reveil(){if(!tourne){avant=performance.now();tourne=requestAnimationFrame(image);}}
+function mesurer(){const r=toile.getBoundingClientRect();W=r.width;H=r.height;K=Math.min(devicePixelRatio||1,W<700?2:1.35);toile.width=Math.round(W*K);toile.height=Math.round(H*K);cx.setTransform(K,0,0,K,0,0);window.poser&&poser();sale=true;reveil();}
+addEventListener('scroll',()=>{if(fixe)return;cible=Math.max(0,scrollY/H);reveil();},{passive:true});
+let lw=0;addEventListener('resize',()=>{if(innerWidth===lw&&matchMedia('(hover:none)').matches)return;lw=innerWidth;mesurer();if(!fixe)cible=scrollY/H;});
+addEventListener('wheel',e=>{if(!e.ctrlKey&&Math.abs(e.deltaX)>Math.abs(e.deltaY))scrollBy(0,e.deltaX);},{passive:true});
+const quitter=()=>{location.href='../en.html#theme-finance';};
+// Au bout, un geste de plus dans le même sens range la page et rend le menu. L'élan du défilement ne compte pas : il faut s'être arrêté.
+{const sc=$('.scene'),cr=$('.croix');let tire=0,range=false,tM=0,arrive=false,rel=0,dY=null;const auBout=()=>scrollY>=document.documentElement.scrollHeight-innerHeight-2;
+const reculer=d=>{sc.style.transition=d?`transform ${d}ms cubic-bezier(.2,.8,.2,1),opacity ${d}ms`:'none';sc.style.transform=tire?`scale(${1-.16*tire})`:'';if(tire>.02)cr.style.opacity=mix(.4,1,tire);};
+const ranger=()=>{if(range)return;range=true;sc.style.transition='transform .42s cubic-bezier(.5,0,.8,.4),opacity .42s ease-in';sc.style.transform='scale(.3)';sc.style.opacity=0;setTimeout(quitter,430);};
+const pousser=v=>{if(fixe||range)return;tire=borne(tire+v,0,1);if(tire>=1)return ranger();reculer(120);clearTimeout(rel);rel=setTimeout(()=>{tire=0;reculer(380);},750);};
+addEventListener('pageshow',e=>{if(e.persisted){range=false;tire=0;sc.style.opacity='';reculer(0);}});
+addEventListener('wheel',e=>{const t=e.timeStamp,pause=t-tM,d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;tM=t;if(e.ctrlKey||!auBout()||d<=0){arrive=false;return;}if(!arrive){if(pause<240)return;arrive=true;}pousser(Math.min(d*(e.deltaMode?30:1),120)/400);},{passive:true});
+addEventListener('touchstart',e=>{dY=auBout()&&e.touches.length===1?e.touches[0].clientY:null;},{passive:true});addEventListener('touchmove',e=>{if(dY===null)return;const y=e.touches[0].clientY,d=dY-y;dY=y;pousser(d/(innerHeight*.32));},{passive:true});}
+addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey)return;const k=e.key;if(k==='Escape')return quitter();const pas={ArrowDown:.3,ArrowRight:.3,ArrowUp:-.3,ArrowLeft:-.3,PageDown:.9,PageUp:-.9}[k]??(k===' '&&!e.target.closest?.('a,button')?(e.shiftKey?-.9:.9):0);if(pas){e.preventDefault();scrollBy({top:pas*innerHeight,behavior:'instant'});}});
+const croix=$('.croix');if(matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{const d=Math.hypot(e.clientX-innerWidth+32,e.clientY-32),o=d<150?mix(1,.14,seg(d,40,150)):.14;if(croix._o!==o){croix._o=o;croix.style.opacity=o.toFixed(2);}},{passive:true});
+// Suites d'images : seules les voisines restent décodées, la plus proche déjà prête est dessinée.
+// Chargement par file de six : d'abord l'image demandée et ses voisines, puis le reste dans l'ordre de la page.
+const file=[];let encours=0;function charger(m){if(m.lance)return;m.lance=1;encours++;m.src=m.adr;}
+function suivante(){while(encours<6&&file.length)charger(file.shift());}
+function suite(dos,n){const s={n,im:[],bm:new Map(),en:new Set(),der:-1};for(let i=0;i<n;i++){const m=new Image();m.decoding='async';m.adr=`img/finance-et-nous/${dos}/${String(i).padStart(2,'0')}.webp`;m.onload=m.onerror=()=>{encours--;suivante();if(Math.abs(i-s.der)<7){s.der=-1;sale=true;reveil();}};s.im.push(m);file.push(m);}setTimeout(suivante,60);
+  s.prendre=x=>{const i=borne(Math.round(x),0,n-1);if(s.der!==i){s.der=i;for(const[k,b]of s.bm)if(Math.abs(k-i)>9){b.close();s.bm.delete(k);}
+      for(const j of[0,1,-1,2,-2,3,-3,4,5,6]){const k=i+j,m=s.im[k];if(m&&Math.abs(j)<4)charger(m);if(m&&!s.bm.has(k)&&!s.en.has(k)&&m.complete&&m.naturalWidth){s.en.add(k);createImageBitmap(m).then(b=>{s.en.delete(k);s.bm.set(k,b);if(Math.abs(k-s.der)<2){sale=true;reveil();}}).catch(()=>s.en.delete(k));}}}
+    for(let j=0;j<n;j++){if(s.bm.has(i-j))return s.bm.get(i-j);if(s.bm.has(i+j))return s.bm.get(i+j);}return null;};return s;}
+const couvrir=(m,x,y,w,h,fx=.5,fy=.5,z=1)=>{if(!m)return;const e=Math.max(w/m.width,h/m.height)*z,lw=m.width*e,lh=m.height*e;cx.drawImage(m,x+(w-lw)*fx,y+(h-lh)*fy,lw,lh);};
+function partir(){lw=innerWidth;if(fixe)p=cible=+(document.body.dataset.fixe||0);mesurer();if(!fixe)p=cible=scrollY/H;document.fonts?.ready.then(()=>{window.poser&&poser();sale=true;reveil();});}
+
+// Maquette fictive : semaine, encaissements, décaissements, solde de fin (table de l'écran « Trésorerie à 90 jours »).
+const S=[[13883,12433,18346],[13883,5236,26992],[13361,27571,12782],[13231,6359,19654],[13231,6136,26749],[13231,11358,28621],[14010,27732,14899],[17125,7494,24530],[17125,7395,34259],[17125,14154,37231],[17125,30448,23908],[13215,6511,30612],[13215,5056,38771]],DEP=16896,TOT=206656;
+const P=[[0,DEP]];S.forEach((s,i)=>{P.push([i===12?89:7*i+6,s[2]]);if(i===1)P.push([14,6120]);});
+const MOIS=['November','December','January','February'],nb=n=>String(n).replace(/\B(?=(\d{3})+$)/g,',');
+const date=j=>{const d=new Date(Date.UTC(2026,10,16+j)),m=d.getUTCMonth();return d.getUTCDate()+' '+MOIS[(m+2)%12];};
+const val=j=>{let i=1;while(i<P.length-1&&P[i][0]<j)i++;const[a,b]=P[i-1],[c,d]=P[i],t=borne((j-a)/(c-a));return mix(b,d,t*t*(3-2*t));};
+// Les vrais intitulés du menu de la maquette.
+const MENU=['Dashboard','P&L and interim balances','Budget and variances','90-day cash forecast','Cash flow plan','General ledger','VAT','Funding and ratios','Reports'],LG=MENU.map(m=>`<li>${m}</li>`).join('');
+$('#menu').innerHTML=LG+'<i aria-hidden="true"></i><div class="dessus" aria-hidden="true">'+LG+'</div>';const curseur=$('#menu i'),dessus=$('#menu .dessus'),bandes=$('#bandes'),jm=i=>{const d=new Date(Date.UTC(2026,10,16+7*i));return String(d.getUTCDate()).padStart(2,'0')+'/'+String(d.getUTCMonth()+1).padStart(2,'0');};
+const COLS=S.map((s,i)=>{const e=document.createElement('div');e.className='col';e.innerHTML=`<p>${jm(i)}</p><p>${nb(s[0])}</p><p>${nb(s[1])}</p><p><b>${nb(s[2])}</b></p>`;bandes.append(e);return e;});let g0=0,lc=0;
+const film=suite('fen',28),tel=()=>W<700;let ciel,eau,gA,gB,Y,ech,dernier=-1;const mt=$('#mt'),dt=$('#dt'),rep=$('.repere');
+function poser(){g0=tel()?0:W*.105;Y=v=>H*(tel()?.71:.79)-v/40000*H*(tel()?.42:.5);ech=j=>g0+j/91*(W-g0);lc=tel()?88:(W-g0)/13;COLS.forEach((e,i)=>{e.style.left=(tel()?i*lc:ech(7*i))+'px';e.style.width=lc+'px';});
+  ciel=cx.createLinearGradient(0,0,0,H*.8);ciel.addColorStop(0,'#03141F');ciel.addColorStop(.55,'#072F4E');ciel.addColorStop(1,'#1C5F93');
+  eau=cx.createLinearGradient(0,Y(39000),0,H);eau.addColorStop(0,'#D8F1FF');eau.addColorStop(.17,'#7CC4F2');eau.addColorStop(.42,'#1C76BD');eau.addColorStop(1,'#062A45');
+  gA=cx.createLinearGradient(0,H*.24,0,H);gA.addColorStop(0,'#E2F5FF');gA.addColorStop(.6,'#9FD6FA');gA.addColorStop(1,'#5DAEE4');
+  gB=cx.createLinearGradient(0,H*.24,0,H);gB.addColorStop(0,'#3E9ADF');gB.addColorStop(.5,'#1866A8');gB.addColorStop(1,'#07304F');
+  rep.style.transform=`translate3d(${(ech(14)-4).toFixed(1)}px,${(Y(6120)+(tel()?5:10)).toFixed(1)}px,0)`;}
+function peindre(p){cx.fillStyle=ciel;cx.fillRect(0,0,W,H);
+  const j=89*seg(p,1,4),ouvre=doux(seg(p,6.25,7.15));let i=0;while(i<P.length-1&&P[i+1][0]<=j+.02)i++;if(i!==dernier){dernier=i;mt.textContent='€'+nb(P[i][1]);dt.textContent='Cash on '+date(P[i][0]);}
+  if(p<1.1){const c=seg(p,.05,.62)*3,h=dessus.firstChild.offsetHeight,y=(Math.floor(c)+doux(borne((c%1-.25)/.5)))*h;curseur.style.transform=`translate3d(0,${y.toFixed(1)}px,0)`;dessus.style.clipPath=`inset(${y.toFixed(1)}px 0 calc(100% - ${(y+h).toFixed(1)}px) 0)`;}
+  if(p>.9&&p<4.2){const k=Math.min(12,Math.floor(j/7+.001));COLS.forEach((e,i)=>{const c=i<k&&(!tel()||i===k-1)?'col lu':i===k?'col ici':'col';if(e.className!==c)e.className=c;});if(tel())bandes.style.transform=`translate3d(${(W-lc-14-borne(j/7-.5,0,12)*lc).toFixed(1)}px,0,0)`;
+    if(!tel()){cx.globalAlpha=seg(p,1,1.3)*(1-seg(p,3.95,4.1));cx.font='13px Archivo';cx.textAlign='right';for(const v of[0,20000,40000]){cx.fillStyle='rgba(214,240,255,.18)';cx.fillRect(0,Math.round(Y(v)),W,1);cx.fillStyle='rgba(214,240,255,.75)';cx.fillText('€'+nb(v),W*.968,Y(v)-7);}cx.globalAlpha=1;}}
+  if(p<4.32){// la nappe : passé tracé, futur à plat
+    const x=ech(j),y=Y(val(j)),part=seg(p,4.18,4.3);cx.beginPath();cx.moveTo(0,H);cx.lineTo(0,Y(DEP));for(let q=0;q<j;q+=.5)cx.lineTo(ech(q),Y(val(q)));cx.lineTo(x,y);cx.lineTo(W,y);cx.lineTo(W,H);cx.closePath();cx.fillStyle=eau;cx.globalAlpha=1-part;cx.fill();
+    cx.globalAlpha=(1-seg(p,4.05,4.35));cx.lineWidth=1.5;cx.strokeStyle='rgba(214,240,255,.5)';cx.beginPath();cx.moveTo(x,y);cx.lineTo(W,y);cx.stroke();
+    cx.lineWidth=tel()?3:4;cx.lineJoin='round';cx.strokeStyle='#F2FBFF';cx.beginPath();cx.moveTo(0,Y(DEP));for(let q=.5;q<j;q+=.5)cx.lineTo(ech(q),Y(val(q)));cx.lineTo(x,y);cx.stroke();
+    if(p>.7&&j<89){cx.fillStyle='#fff';cx.beginPath();cx.arc(x,y,(tel()?7:9)*seg(p,.7,1),0,7);cx.fill();}cx.globalAlpha=1;}
+  if(p>4.1){// chaque semaine quitte la courbe et se range d'un côté
+    const base=H,hc=H*.72,m=W/2,l=mix(0,-(tel()?m:W*.3),ouvre),haut=mix(1,H/hc,ouvre);let ca=DEP,cb=0;const nait=seg(p,4.1,4.2);
+    const bloc=(x0,y0,l0,h0,x1,cum,v,t,g)=>{const h1=v/TOT*hc,y1=base-(cum+v)/TOT*hc,e=doux(seg(t,.22,1)),f=doux(seg(t,0,.62)),x=mix(x0,x1,e),w=mix(l0,m,e),h=mix(h0,h1,f),y=mix(y0,y1,f);cx.fillStyle=g;cx.globalAlpha=l0?nait:Math.min(1,t*6);const yy=base-(base-y)*haut;cx.fillRect(x+(x1?-l:l),yy,w+.5,h*haut+.6);if(ouvre<1&&h*haut>4){cx.fillStyle='rgba(3,24,40,.17)';cx.fillRect(x+(x1?-l:l),yy,w,1);}};
+    bloc(0,H,0,0,0,0,DEP,seg(p,4.2,4.6),gA);
+    S.forEach((s,i)=>{const a=ech(7*i),b=ech(7*i+7),y=Y(s[2]),q=4.24+i*.062,l=(b-a)/2;bloc(a,y,l,H-y,0,ca,s[0],seg(p,q,q+.5),gA);bloc(a+l,y,l,H-y,m,cb,s[1],seg(p,q+.04,q+.54),gB);ca+=s[0];cb+=s[1];});
+    bloc(W,Y(38771),0,H-Y(38771),m,cb,TOT-cb,seg(p,5.2,5.65),gB);cx.globalAlpha=1;
+    const ok=seg(p,5.55,5.75)*(1-seg(p,6.2,6.4));if(ok){cx.globalAlpha=ok;cx.fillStyle='#F2FBFF';cx.fillRect(m-m*ok,H*.28-2,W*ok,4);cx.globalAlpha=1;}
+    if(ouvre>0){const g=m+l,d=m-l,f=film.prendre(seg(p,6.7,8.8)*27);cx.save();cx.beginPath();cx.rect(g,0,d-g,H);cx.clip();cx.fillStyle='#04182A';cx.fillRect(g,0,d-g,H);
+      if(f){if(tel()){const h=H*.41,y=H*.24;couvrir(f,0,y,W,h,.02,.0,1.12);}else{const w=Math.min(W*.56,H*1.02),h=w*.625;cx.drawImage(f,m-w/2,H*.5-h/2,w,h);}}cx.restore();}}
+}
+// Le doigt posé sur la courbe la tire directement, sinon le défilement s'en charge.
+if(!fixe){const sc=$('.scene');let tire=false,x0=0;const aller=x=>scrollTo({top:(1+3*borne((x-g0)/(W-g0)*91/89))*H,behavior:'instant'}),dans=()=>p>.75&&p<4.05;
+sc.addEventListener('pointerdown',e=>{if(dans()&&e.button===0){tire=true;x0=e.clientX;if(e.pointerType==='mouse'){sc.setPointerCapture(e.pointerId);aller(e.clientX);}}});
+sc.addEventListener('pointermove',e=>{if(tire&&(e.pointerType==='mouse'||Math.abs(e.clientX-x0)>6))aller(e.clientX);else if(!tire)sc.classList.toggle('saisir',dans());});
+for(const k of['pointerup','pointercancel'])sc.addEventListener(k,()=>tire=false);}
+partir();
+</script></body></html>

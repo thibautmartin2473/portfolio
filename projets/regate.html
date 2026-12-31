@@ -1,0 +1,134 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Régate</title>
+<style>
+@font-face{font-family:Archivo;src:url(../polices/archivo-latin.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:block}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--nuit);color:var(--encre);font:430 17px/1.4 Archivo,Arial,sans-serif;-webkit-text-size-adjust:100%;scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+body{height:calc(var(--n)*100vh + 100vh);overflow-x:clip}
+.scene{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;contain:strict;--g:clamp(20px,3.2vw,56px)}
+#toile{position:absolute;inset:0;width:100%;height:100%;display:block}
+.grain{position:absolute;inset:0;background:url(img/regate/grain.png);opacity:var(--grain,.13);pointer-events:none}
+h1,h2,.gros{font-weight:430;font-stretch:122%;letter-spacing:-.055em;line-height:.92;text-wrap:balance}
+h1{font-size:clamp(54px,10.6vw,186px)}
+h2{font-size:clamp(34px,5vw,88px)}
+.phrase{font-size:clamp(20px,1.95vw,33px);line-height:1.2;letter-spacing:-.025em;text-wrap:balance}
+.petit{font-size:clamp(15px,1.12vw,18px);line-height:1.35;letter-spacing:-.005em}
+.t{position:absolute;opacity:0;will-change:transform,opacity;pointer-events:none}
+.croix{position:fixed;right:10px;top:10px;z-index:50;width:44px;height:44px;display:grid;place-items:center;opacity:.14;transition:opacity .2s;outline-offset:-3px}
+.croix svg{width:30px;height:30px;display:block}
+.croix:focus-visible{opacity:1!important}
+@media(hover:none){.croix{opacity:.5}}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+/* sans mouvement : une image fixe en tête, puis les textes à la suite */
+.fixe body{height:auto}.fixe .scene{position:relative;height:auto;contain:none;overflow:clip;padding-bottom:12vh}
+.fixe #toile{position:relative;height:100vh}
+.fixe .t{position:relative!important;inset:auto!important;opacity:1!important;transform:none!important;width:auto!important;max-width:min(900px,88vw)!important;margin:0 0 8vh var(--g);text-align:left!important}
+.fixe .cache-fixe{display:none!important}
+
+/* barre du navigateur mobile : les textes du bas restent au-dessus */
+html:not(.fixe) .scene>.t{margin-bottom:calc(100lvh - 100svh)}
+
+:root{--nuit:#2E041C;--encre:#FFF0E6;--n:10.4;--grain:.16}
+.une,.pieces{left:var(--g);right:var(--g);bottom:clamp(28px,5.4vh,52px);display:flex;align-items:flex-end;justify-content:space-between;gap:4vw}.une .phrase{width:17em}
+/* posés sur l'eau : ils ne bougent pas, c'est le bateau qui passe */
+.mer{position:absolute;left:50%;top:50%;opacity:0;will-change:transform;white-space:nowrap}
+.mer b{display:block;font-weight:430;font-stretch:122%;font-size:clamp(92px,17vw,310px);line-height:.8;letter-spacing:-.07em}
+.mer span{display:block;font-size:clamp(20px,2.3vw,40px);line-height:1.1;letter-spacing:-.03em;margin-top:.55em}
+.bouee{position:absolute;left:50%;top:50%;opacity:0;will-change:transform}
+.bouee b{display:block;font-weight:600;font-size:clamp(17px,1.5vw,24px);letter-spacing:-.02em;color:#2E041C;background:#FFE9DA;padding:.18em .5em .22em;transform:skewX(-8deg);white-space:nowrap}
+.houle{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;will-change:transform;transform-origin:50% 60%}
+.pieces b{display:block;font-weight:430;font-stretch:122%;font-size:clamp(92px,12.6vw,230px);line-height:.8;letter-spacing:-.07em;margin-left:-.04em}.pieces span{display:block;width:17em}
+.phy{left:var(--g);top:clamp(80px,13vh,130px);width:42vw;color:#3A0522}
+.phy h2{font-size:clamp(38px,6vw,106px)}.phyb{left:var(--g);top:56vh;width:min(17em,80vw)}
+.comp{left:var(--g);top:clamp(80px,13vh,130px);width:42vw}.comp h2{font-size:clamp(36px,4.15vw,76px)}
+.comp .phrase{margin-top:.9em;max-width:15em}
+@media(max-width:700px){.une,.pieces{display:block}.une .phrase,.pieces span{width:auto;margin-top:.7em}.phy{width:52vw;top:96px}.phy h2{font-size:38px}.phyb{width:39vw;top:52vh}.comp{width:62vw;top:84px}.comp h2{font-size:32px}.comp .phrase{font-size:16px;max-width:10.5em}.mer{white-space:normal;width:8.4em}.mer span{font-size:22px}}
+.fixe .une,.fixe .pieces{display:block}.fixe .mer,.fixe .houle{position:static;opacity:1!important;transform:none!important;height:auto;margin:0 0 8vh var(--g);white-space:normal}.fixe .houle{margin:0}.fixe .bouee{display:none}.fixe .phy,.fixe .comp{color:inherit}
+</style></head><body data-fixe="1.7">
+<a class="croix" href="../index.html#theme-jeux" aria-label="Fermer"><svg viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="chr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdfefe"/><stop offset=".34" stop-color="#8b959b"/><stop offset=".52" stop-color="#f4f6f7"/><stop offset=".72" stop-color="#737d83"/><stop offset="1" stop-color="#e8ecee"/></linearGradient></defs><path d="M5 7.200 7.200 5 15 12.800 22.800 5 25 7.200 17.200 15 25 22.800 22.800 25 15 17.200 7.200 25 5 22.800 12.800 15Z" fill="url(#chr)"/></svg></a>
+<main class="scene"><canvas id="toile" aria-hidden="true"></canvas>
+<div class="t une" data-q="0 0 .75 1.2"><h1>Régate</h1><p class="phrase">Une passion devenue un jeu : des bateaux de course en 3D, dans le navigateur.</p></div>
+<div class="t pieces" data-q="1.3 1.7 2.7 3"><b>162</b><span class="phrase">pièces modélisées pour l'IMOCA</span></div>
+<div class="bouee" data-r="1.05" data-c=".32" aria-hidden="true"><b>Départ</b></div>
+<div class="bouee" data-r="2.32" data-c="-.13" aria-hidden="true"><b>Bouée au vent</b></div>
+<div class="mer" data-r="1.75" data-c="-.33"><b>4</b><span>bateaux, du Laser à l'Ultim</span></div>
+<div class="houle" id="houle"><div class="t phy" data-q="8 8.35 9 9.25"><h2>Une physique réaliste.</h2></div><p class="t phyb phrase" data-q="8.15 8.5 8.95 9.2">Écoutes, ris, foils et quille se règlent, le vent change et le voisin prend l'air.</p></div>
+<div class="t comp" data-q="9.35 9.75 99 99"><h2>Un mode compétition, jusqu'à quatre.</h2><p class="phrase">Un salon, un départ quand tout le monde est prêt, et les priorités jugées en course.</p></div>
+<div class="grain cache-fixe"></div>
+</main>
+<script>
+// Moteur commun : la position de défilement (en écrans) est la seule horloge. Aucune boucle au repos.
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const borne=(x,a=0,b=1)=>x<a?a:x>b?b:x,mix=(a,b,t)=>a+(b-a)*t,seg=(p,a,b)=>borne((p-a)/(b-a)),doux=t=>t*t*(3-2*t),plus=t=>1-(1-t)**3;
+const fixe=matchMedia('(prefers-reduced-motion:reduce)').matches;if(fixe)document.documentElement.classList.add('fixe');
+const toile=$('#toile'),cx=toile.getContext('2d',{alpha:false});let W=0,H=0,K=1,p=0,cible=0,tourne=0,avant=0,sale=true;
+const textes=$$('.t').map(e=>({e,q:(e.dataset.q||'0 0 99 99').split(' ').map(Number),dy:+(e.dataset.dy??36),o:-1}));
+function placer(){for(const t of textes){const[a,b,c,d]=t.q,o=(b>a?doux(seg(p,a,b)):+(p>=a))*(1-doux(seg(p,c,d))),y=(1-(b>a?seg(p,a,b):1))*t.dy-seg(p,c,d)*t.dy;if(o!==t.o||o>0){t.e.style.opacity=o.toFixed(3);t.e.style.transform=`translate3d(0,${y.toFixed(1)}px,0)`;t.o=o;}}}
+function image(t){const dt=Math.min(64,Math.max(8,t-avant));avant=t;const e=cible-p;p=Math.abs(e)<.0006?cible:p+e*(1-Math.exp(-dt/85));sale=false;if(!fixe)placer();peindre(p);if(p!==cible||sale)tourne=requestAnimationFrame(image);else tourne=0;}
+function reveil(){if(!tourne){avant=performance.now();tourne=requestAnimationFrame(image);}}
+function mesurer(){const r=toile.getBoundingClientRect();W=r.width;H=r.height;K=Math.min(devicePixelRatio||1,W<700?2:1.35);toile.width=Math.round(W*K);toile.height=Math.round(H*K);cx.setTransform(K,0,0,K,0,0);window.poser&&poser();sale=true;reveil();}
+addEventListener('scroll',()=>{if(fixe)return;cible=Math.max(0,scrollY/H);reveil();},{passive:true});
+let lw=0;addEventListener('resize',()=>{if(innerWidth===lw&&matchMedia('(hover:none)').matches)return;lw=innerWidth;mesurer();if(!fixe)cible=scrollY/H;});
+addEventListener('wheel',e=>{if(!e.ctrlKey&&Math.abs(e.deltaX)>Math.abs(e.deltaY))scrollBy(0,e.deltaX);},{passive:true});
+const quitter=()=>{location.href='../index.html#theme-jeux';};
+// Au bout, un geste de plus dans le même sens range la page et rend le menu. L'élan du défilement ne compte pas : il faut s'être arrêté.
+{const sc=$('.scene'),cr=$('.croix');let tire=0,range=false,tM=0,arrive=false,rel=0,dY=null;const auBout=()=>scrollY>=document.documentElement.scrollHeight-innerHeight-2;
+const reculer=d=>{sc.style.transition=d?`transform ${d}ms cubic-bezier(.2,.8,.2,1),opacity ${d}ms`:'none';sc.style.transform=tire?`scale(${1-.16*tire})`:'';if(tire>.02)cr.style.opacity=mix(.4,1,tire);};
+const ranger=()=>{if(range)return;range=true;sc.style.transition='transform .42s cubic-bezier(.5,0,.8,.4),opacity .42s ease-in';sc.style.transform='scale(.3)';sc.style.opacity=0;setTimeout(quitter,430);};
+const pousser=v=>{if(fixe||range)return;tire=borne(tire+v,0,1);if(tire>=1)return ranger();reculer(120);clearTimeout(rel);rel=setTimeout(()=>{tire=0;reculer(380);},750);};
+addEventListener('pageshow',e=>{if(e.persisted){range=false;tire=0;sc.style.opacity='';reculer(0);}});
+addEventListener('wheel',e=>{const t=e.timeStamp,pause=t-tM,d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;tM=t;if(e.ctrlKey||!auBout()||d<=0){arrive=false;return;}if(!arrive){if(pause<240)return;arrive=true;}pousser(Math.min(d*(e.deltaMode?30:1),120)/400);},{passive:true});
+addEventListener('touchstart',e=>{dY=auBout()&&e.touches.length===1?e.touches[0].clientY:null;},{passive:true});addEventListener('touchmove',e=>{if(dY===null)return;const y=e.touches[0].clientY,d=dY-y;dY=y;pousser(d/(innerHeight*.32));},{passive:true});}
+addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey)return;const k=e.key;if(k==='Escape')return quitter();const pas={ArrowDown:.3,ArrowRight:.3,ArrowUp:-.3,ArrowLeft:-.3,PageDown:.9,PageUp:-.9}[k]??(k===' '&&!e.target.closest?.('a,button')?(e.shiftKey?-.9:.9):0);if(pas){e.preventDefault();scrollBy({top:pas*innerHeight,behavior:'instant'});}});
+const croix=$('.croix');if(matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{const d=Math.hypot(e.clientX-innerWidth+32,e.clientY-32),o=d<150?mix(1,.14,seg(d,40,150)):.14;if(croix._o!==o){croix._o=o;croix.style.opacity=o.toFixed(2);}},{passive:true});
+// Suites d'images : seules les voisines restent décodées, la plus proche déjà prête est dessinée.
+// Chargement par file de six : d'abord l'image demandée et ses voisines, puis le reste dans l'ordre de la page.
+const file=[];let encours=0;function charger(m){if(m.lance)return;m.lance=1;encours++;m.src=m.adr;}
+function suivante(){while(encours<6&&file.length)charger(file.shift());}
+function suite(dos,n){const s={n,im:[],bm:new Map(),en:new Set(),der:-1};for(let i=0;i<n;i++){const m=new Image();m.decoding='async';m.adr=`img/regate/${dos}/${String(i).padStart(2,'0')}.webp`;m.onload=m.onerror=()=>{encours--;suivante();if(Math.abs(i-s.der)<7){s.der=-1;sale=true;reveil();}};s.im.push(m);file.push(m);}setTimeout(suivante,60);
+  s.prendre=x=>{const i=borne(Math.round(x),0,n-1);if(s.der!==i){s.der=i;for(const[k,b]of s.bm)if(Math.abs(k-i)>9){b.close();s.bm.delete(k);}
+      for(const j of[0,1,-1,2,-2,3,-3,4,5,6]){const k=i+j,m=s.im[k];if(m&&Math.abs(j)<4)charger(m);if(m&&!s.bm.has(k)&&!s.en.has(k)&&m.complete&&m.naturalWidth){s.en.add(k);createImageBitmap(m).then(b=>{s.en.delete(k);s.bm.set(k,b);if(Math.abs(k-s.der)<2){sale=true;reveil();}}).catch(()=>s.en.delete(k));}}}
+    for(let j=0;j<n;j++){if(s.bm.has(i-j))return s.bm.get(i-j);if(s.bm.has(i+j))return s.bm.get(i+j);}return null;};return s;}
+const couvrir=(m,x,y,w,h,fx=.5,fy=.5,z=1)=>{if(!m)return;const e=Math.max(w/m.width,h/m.height)*z,lw=m.width*e,lh=m.height*e;cx.drawImage(m,x+(w-lw)*fx,y+(h-lh)*fy,lw,lh);};
+function partir(){lw=innerWidth;if(fixe)p=cible=+(document.body.dataset.fixe||0);mesurer();if(!fixe)p=cible=scrollY/H;document.fonts?.ready.then(()=>{window.poser&&poser();sale=true;reveil();});}
+
+// La séquence du bateau, image par image : le défilement la joue dans les deux sens.
+const SEQ={dos:'mer/t',n:72,fx:t=>mix(.77,.18,t),fy:.55,haut:.05},vol=suite(SEQ.dos,SEQ.n),DEC=3.4,haut=suite('mer/h',34),eau=suite('mer/p',35),houle=$('#houle');
+// Le parcours : deux bords, même amure. r = avancée en écrans, c = écart de côté ; le bateau reste au centre, le plan d'eau défile.
+const CAP=205.5,rad=d=>d*Math.PI/180,cap=r=>mix(mix(42,48,seg(r,0,2)),118,doux(seg(r,2.05,2.75)));
+const N=400,RM=4.4,route=[[0,0]];for(let i=1;i<=N;i++){const a=rad(cap(i/N*RM)),q=route[i-1];route.push([q[0]+Math.sin(a)*RM/N,q[1]-Math.cos(a)*RM/N]);}
+const lieu=r=>{const x=borne(r/RM)*N,i=Math.min(N-1,Math.floor(x));return[mix(route[i][0],route[i+1][0],x-i),mix(route[i][1],route[i+1][1],x-i)];};
+const poses=$$('.mer,.bouee').map(e=>({e,r:+e.dataset.r,c:+e.dataset.c}));
+let voile,soir,D,bz,sem=[],marques=[];
+function poser(){voile=cx.createLinearGradient(0,H*.6,0,H*.92);[[0,'rgba(58,5,34,0)'],[.35,'rgba(58,5,34,.62)'],[1,'#3A0522']].forEach(s=>voile.addColorStop(s[0],s[1]));soir=cx.createLinearGradient(0,0,0,H*(W<700?.78:.82));[[0,'rgba(46,4,28,.94)'],[.5,'rgba(46,4,28,.8)'],[1,'rgba(46,4,28,0)']].forEach(s=>soir.addColorStop(s[0],s[1]));D=Math.max(W*.62,H*.62);bz=W<700?H/1060:Math.max(W/1040,H/700);
+  for(const o of poses){const q=lieu(o.r),a=rad(cap(o.r)),c=o.c*(W<700?(o.e.className==='mer'?.8:1.2):1);o.x=(q[0]+Math.cos(a)*c)*D;o.y=(q[1]+Math.sin(a)*c)*D;o.w=o.e.offsetWidth;o.h=o.e.offsetHeight;}
+  const t=W<700?8:11;marques=poses.filter(o=>o.e.className==='bouee').map(o=>[o.x-o.w/2-t*1.5,o.y+o.h/2+t*1.5,t]);{const o=poses[0],a=rad(cap(o.r));marques.push([marques[0][0]-Math.cos(a)*D*.62,marques[0][1]-Math.sin(a)*D*.62,t]);}
+  let g=7;const al=()=>(g=(g*16807)%2147483647)/2147483647;sem=Array.from({length:90},()=>[(al()*4.6-1)*D,(al()*4.4-2.9)*D,8+al()*46,.05+al()*.16]);}
+const avance=p=>mix(0,3.55,seg(p,0,3.7));
+function peindre(pp){const p=pp-DEC,lame=seg(pp,2.95,3.75),plonge=doux(seg(p,3.45,4.15)),r=avance(p),q=lieu(r),bx=q[0]*D,by=q[1]*D,tel=W<700,ax=W*mix(tel?.5:.6,.5,seg(p,.4,1.4)),ay=H*mix(tel?.72:.6,.5,seg(p,.4,1.4)),zz=1+plonge*3.4;
+  if(lame<.55)cx.fillStyle="#3A0522",cx.fillRect(0,0,W,H),couvrir(vol.prendre(seg(pp,0,3.35)*(SEQ.n-1)),0,-H*SEQ.haut,W,H,tel?SEQ.fx(seg(pp,0,3.35)):.5,SEQ.fy,1.03),cx.fillStyle=voile,cx.fillRect(0,H*.6,W,H*.4);
+  if(p<4.2&&lame>=.45){cx.fillStyle='#30051D';cx.fillRect(0,0,W,H);const k=(r*13.5)%66,f=haut.prendre(k>33?66-k:k),z=bz*(1+plonge*5);
+    cx.save();cx.translate(ax,ay);cx.rotate(rad(cap(r)-CAP));cx.scale(z,z);if(f)cx.drawImage(f,-560-plonge*62,-315+plonge*128);cx.restore();
+    // risées fixes sur l'eau : elles donnent la vitesse et la direction du vent
+    cx.save();cx.translate(ax,ay);cx.scale(zz,zz);cx.rotate(rad(4));cx.strokeStyle='#FFC2AE';cx.lineCap='round';cx.lineWidth=1.6;
+    for(const s of sem){const x=s[0]-bx,y=s[1]-by;if(Math.abs(x)>W*.75||Math.abs(y)>H*.8||Math.hypot(x,y)<130*bz)continue;cx.globalAlpha=s[3]*(1-plonge);cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+s[2]*.12,y+s[2]);cx.stroke();}
+    if(plonge<1){const bou=(x,y,t)=>{const g=cx.createRadialGradient(x-t*.3,y-t*.35,t*.1,x,y,t);g.addColorStop(0,'#FFF6EC');g.addColorStop(.45,'#FF9E9A');g.addColorStop(1,'#8E1A4C');cx.globalAlpha=(1-plonge)*seg(p,.35,.8);cx.fillStyle=g;cx.beginPath();cx.arc(x,y,t,0,7);cx.fill();};cx.rotate(rad(-4));for(const m of marques)bou(m[0]-bx,m[1]-by,m[2]);}
+    cx.restore();cx.globalAlpha=1;
+    for(const o of poses){const x=ax-W/2+(o.x-bx)*zz,y=ay-H/2+(o.y-by)*zz,al=(1-seg(p,3.4,3.75))*seg(p,.35,.8);
+      if(al<=0||Math.abs(x)>W/2+o.w||Math.abs(y)>H/2+o.h){if(o.on!==false&&!fixe){o.e.style.opacity=0;o.on=false;}continue;}
+      o.on=true;o.e.style.opacity=al.toFixed(3);o.e.style.transform=`translate3d(${(x-o.w/2).toFixed(1)}px,${(y-o.h/2).toFixed(1)}px,0) scale(${zz.toFixed(3)})`;}
+  }else for(const o of poses)if(o.on!==false){o.e.style.opacity=0;o.on=false;}
+  // à hauteur d'eau : l'horizon gîte
+  const gite=rad(mix(-13,6,doux(seg(p,3.7,5)))+mix(0,-10,doux(seg(p,5.3,6.6))));
+  if(p>3.75){const z=(tel?1.1:1.22)+1.1*(1-doux(seg(p,3.75,4.75)));cx.save();cx.globalAlpha=seg(p,3.86,4.02);cx.translate(W/2,H*.6);cx.rotate(gite);cx.translate(-W/2,-H*.6);couvrir(eau.prendre(seg(p,3.8,6.9)*34),0,0,W,H,tel?.41:.2,tel?.5:.36,z);cx.restore();cx.globalAlpha=1;houle.style.transform=`rotate(${(gite*57.296).toFixed(2)}deg)`;}
+  // le ciel s'assombrit sous le dernier texte, clair, même quand la voile passe derrière
+  {const s=seg(pp,9,9.6);if(s>0){cx.globalAlpha=s;cx.fillStyle=soir;cx.fillRect(0,0,W,H);cx.globalAlpha=1;}}
+  // une lame passe devant l'objectif et change le plan
+  if(lame>0&&lame<1){const cr=H*mix(1.25,-1.55,doux(lame)),n=24,g=cx.createLinearGradient(0,cr-H*.12,0,cr+H*1.6),lg=(x,k)=>Math.sin(x*5.2+k+lame*3)*H*.055+Math.sin(x*11+k*2-lame*5)*H*.018;
+    [[0,'#FFD9CC'],[.06,'#F0718F'],[.3,'#A31E56'],[.62,'#4C0930'],[1,'#CC2C6C']].forEach(s=>g.addColorStop(s[0],s[1]));cx.fillStyle=g;cx.beginPath();
+    for(let i=0;i<=n;i++){const x=i/n;cx.lineTo(x*W,cr+lg(x,0)-x*H*.16);}
+    for(let i=n;i>=0;i--){const x=i/n;cx.lineTo(x*W,cr+H*1.5+lg(x,2)-x*H*.1);}
+    cx.closePath();cx.fill();}
+}
+partir();
+</script></body></html>

@@ -1,0 +1,134 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bobine</title>
+<style>
+@font-face{font-family:Archivo;src:url(../polices/archivo-latin.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:block}
+*{box-sizing:border-box;margin:0}
+html{background:var(--nuit);color:var(--encre);font:430 17px/1.4 Archivo,Arial,sans-serif;-webkit-text-size-adjust:100%;scrollbar-width:none;overscroll-behavior:none}
+html::-webkit-scrollbar{display:none}
+body{height:var(--long);overflow-x:clip}
+.scene{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;contain:strict}
+.scene>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+h1,h2,.geant{font-weight:430;font-stretch:122%;letter-spacing:-.05em;line-height:.95;text-wrap:balance}
+.t{position:absolute;opacity:0;visibility:hidden;will-change:transform,opacity}
+.croix{position:fixed;right:10px;top:10px;z-index:50;width:44px;height:44px;display:grid;place-items:center;opacity:.14;transition:opacity .2s;outline-offset:-4px}
+.croix svg{width:30px;height:30px;display:block}
+.croix:focus-visible{opacity:1!important}
+@media(hover:none){.croix{opacity:.5}}
+:focus-visible{outline:2px solid currentColor;outline-offset:6px}
+.lecteur{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.fixe body{height:auto}.fixe .scene{position:relative;height:auto;min-height:100vh;contain:none;overflow:clip}
+.fixe .t{position:relative;opacity:1;visibility:visible;transform:none!important;inset:auto;left:auto;right:auto;top:auto;bottom:auto}
+.credit{position:absolute;right:14px;bottom:10px;z-index:30;font:430 11px/1.2 Archivo,Arial,sans-serif;letter-spacing:0;opacity:0;pointer-events:none;color:#fff;text-shadow:0 0 4px #000,0 0 10px #000}
+.fixe .credit{position:relative;right:auto;bottom:auto;opacity:.8;padding:0 3.2vw 14px}
+:root{--nuit:#061214;--encre:#f6f1e2;--long:1302vh}
+.c{position:absolute;visibility:hidden;color:#07191a;font-weight:430;font-stretch:122%;letter-spacing:-.05em;line-height:1;margin:0}
+.c span{display:table;background:#f0eada;padding:.1em .26em .16em .2em;margin-bottom:-.05em;white-space:nowrap}
+.c span:nth-child(odd){clip-path:polygon(0 7%,13% 2%,29% 5%,52% 0,74% 4%,100% 1%,99.300% 41%,100% 95%,83% 99%,61% 94%,38% 100%,17% 96%,.6% 99%,1% 50%);transform:rotate(-.8deg)}
+.c span:nth-child(even){clip-path:polygon(.5% 3%,22% 0,47% 6%,70% 1%,99% 5%,100% 52%,99% 98%,78% 94%,55% 100%,30% 95%,8% 99%,0 93%);transform:rotate(.7deg) translateX(.22em)}
+.titre{left:1.600vw;bottom:-.02em;font-size:27.600vw;letter-spacing:-.085em;line-height:.8;color:#f6f1e2;isolation:isolate}.titre::before{content:'';position:absolute;z-index:-1;inset:-28% -30vw -8vh;background:linear-gradient(transparent,rgba(3,22,20,.86) 62%)}
+.sous{right:3.2vw;top:10vh;font-size:clamp(21px,2.7vw,44px)}
+.dix{left:3vw;bottom:8vh;font-size:clamp(33px,6.600vw,114px)}
+.base{left:3vw;bottom:7vh;font-size:clamp(90px,19.500vw,330px);letter-spacing:-.08em;line-height:.86}.base span+span{font-size:.19em;letter-spacing:-.045em;line-height:1;margin-left:.6em}
+.moy{right:3vw;bottom:8vh;font-size:clamp(26px,3.700vw,62px)}
+.quest{font-size:clamp(25px,3.600vw,60px)}
+.trois{right:3vw;bottom:7vh;font-size:clamp(30px,5.200vw,88px)}
+.reste{right:3vw;bottom:7vh;text-align:right}.reste span{font-size:clamp(150px,21vw,330px);line-height:.8;letter-spacing:-.08em;padding:.06em .13em .1em .08em}.reste span+span{font-size:clamp(30px,4.400vw,72px);line-height:1;letter-spacing:-.045em;padding:.1em .3em .16em}
+@media(max-width:700px){.reste{right:12px;bottom:10vh}.reste span{font-size:40vw}.reste span+span{font-size:9vw}.titre{font-size:27.500vw;bottom:5vh;isolation:isolate}.titre::before{content:'';position:absolute;z-index:-1;inset:-70% -30vw -8vh;background:linear-gradient(transparent,rgba(3,22,20,.92) 58%)}.sous{right:auto;left:18px;top:9vh;font-size:27px}.dix{left:14px;bottom:10vh;font-size:8.300vw}.base{left:10px;font-size:31vw;bottom:11vh}.base span+span{font-size:.24em}.moy{right:14px;bottom:8vh}.trois{right:auto;left:14px;bottom:9vh;font-size:9.200vw}.quest{bottom:auto!important}.quest:nth-of-type(5){top:71vh}}
+.fixe .c{position:relative;visibility:visible;inset:auto!important;margin:7vh 0 7vh 3vw;width:max-content;max-width:94vw}.fixe .scene>canvas{position:relative;height:100vh}.fixe .lecteur{position:static;width:auto;height:auto;clip-path:none;font-weight:inherit}.fixe .reste{text-align:left}.fixe .c.quest,.fixe .c.moy{margin:2.5vh 0 2.5vh 3vw}
+</style></head><body>
+<main class="scene"><canvas aria-hidden="true"></canvas>
+<h1 class="c titre">Bobine</h1>
+<p class="c sous"><span>Matchmaking</span><span>for film night.</span></p>
+<h2 class="c dix"><span>Escape the same ten</span><span>Netflix</span><span>picks.</span></h2>
+<p class="c base"><span>1,531</span><span>films in the database</span></p>
+<p class="c quest" style="left:5vw;top:13vh"><span>Alone or together</span></p>
+<p class="c quest" style="right:5vw;top:27vh"><span>Tired or not</span></p>
+<p class="c quest" style="left:8vw;bottom:13vh"><span>Up for a laugh or not</span></p>
+<p class="c moy"><span><b class="lecteur">5.4 </b>questions on average</span></p>
+<p class="c reste"><span>503</span><span>As a couple</span></p><p class="c reste"><span>237</span><span>Tired</span></p><p class="c reste"><span>164</span><span>Laughs</span></p><p class="c reste"><span>48</span><span>Silly laughs</span></p><p class="c reste"><span>3</span><span>Before 1990</span></p>
+<h2 class="c trois"><span>3 films suggested,</span><span>with end times</span></h2>
+<p class="credit">Posters: their distributors, via TMDB</p>
+</main>
+<a class="croix" href="../en.html#theme-quotidien" aria-label="Close"><svg viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="cr" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fdfefe"/><stop offset=".3" stop-color="#8d969c"/><stop offset=".48" stop-color="#f6f8f9"/><stop offset=".62" stop-color="#6f787e"/><stop offset=".8" stop-color="#e9edef"/><stop offset="1" stop-color="#9aa3a8"/></linearGradient></defs><path d="M7.200 5.200L15 13L22.800 5.200L24.800 7.200L17 15L24.800 22.800L22.800 24.800L15 17L7.200 24.800L5.200 22.800L13 15L5.200 7.200Z" fill="url(#cr)"/></svg></a>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const FIXE=matchMedia('(prefers-reduced-motion: reduce)').matches||location.search.includes('fixe');
+if(FIXE)document.documentElement.classList.add('fixe');
+const borne=(x,a=0,b=1)=>x<a?a:x>b?b:x,mix=(a,b,t)=>a+(b-a)*t,part=(p,a,b)=>borne((p-a)/(b-a)),doux=(p,a,b)=>{const t=part(p,a,b);return t*t*(3-2*t)};
+// Une seule horloge : elle ne tourne que tant que la position change (ou qu'une page demande une image de plus).
+let W=innerWidth,H=innerHeight,pos=0,image=0,avant=0,dessine=()=>{},haltes=[0,1],trajet=null;
+const course=()=>document.documentElement.scrollHeight-innerHeight;
+const demande=()=>{if(!image&&!FIXE)image=requestAnimationFrame(battement)};
+function battement(t){image=0;const dt=Math.min(50,t-avant||16);avant=t;
+  if(trajet){const k=borne((t-trajet.t)/trajet.d),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;scrollTo(0,mix(trajet.a,trajet.b,e));if(k>=1)trajet=null}
+  const but=borne(scrollY/course()),d=but-pos;pos=Math.abs(d)<2e-5?but:pos+d*(1-Math.exp(-dt/70));
+  const encore=dessine(pos,dt);if(pos!==but||trajet||encore)demande();else avant=0}
+function aller(p,d){const b=p*course();trajet={a:scrollY,b,t:performance.now(),d:d||borne(Math.abs(b-scrollY)/H*330,600,2200)};demande()}
+addEventListener('scroll',demande,{passive:true});
+for(const e of['wheel','touchstart'])addEventListener(e,()=>{trajet=null},{passive:true});
+let but=null;
+addEventListener('keydown',e=>{if(e.key==='Escape'){location.href=$('.croix').href;return}if(FIXE||e.ctrlKey||e.metaKey||e.altKey)return;
+  const s={ArrowDown:1,ArrowRight:1,PageDown:1,' ':1,ArrowUp:-1,ArrowLeft:-1,PageUp:-1}[e.key];if(!s&&e.key!=='Home'&&e.key!=='End')return;if(e.key===' '&&e.target.closest('button,a'))return;e.preventDefault();
+  const ici=trajet&&but!==null?but:scrollY/course(),suite=e.key==='Home'?0:e.key==='End'?1:s>0?haltes.find(h=>h>ici+.004):haltes.findLast(h=>h<ici-.004);
+  if(suite!==undefined)aller(but=suite);else if(s>0&&pos>.995)ranger()});
+// Au bout, un geste de plus dans le meme sens range la page et rend le menu. L'elan du defilement ne compte pas : il faut s'etre arrete.
+let tire_=0,range=false,moletteT=0,arrive=false,relache=0;const scene=$('.scene'),croixEl=$('.croix');
+function reculer(d){scene.style.transition=d?`transform ${d}ms cubic-bezier(.2,.8,.2,1),opacity ${d}ms`:'none';scene.style.transform=tire_?`scale(${1-.16*tire_})`:'';scene.style.borderRadius='';croixEl.style.opacity=tire_>.02?mix(.4,1,tire_):''}
+function ranger(){if(range)return;range=true;scene.style.transition='transform .42s cubic-bezier(.5,0,.8,.4),opacity .42s ease-in';scene.style.transform='scale(.3)';scene.style.opacity=0;setTimeout(()=>{location.href=croixEl.href},430)}
+addEventListener('pageshow',e=>{if(e.persisted){range=false;tire_=0;scene.style.opacity='';reculer(0)}});
+function pousser(v){if(FIXE||range)return;tire_=borne(tire_+v);if(tire_>=1)return ranger();reculer(120);clearTimeout(relache);relache=setTimeout(()=>{tire_=0;reculer(380)},750)}
+const auBout=()=>pos>.9995&&scrollY>=course()-2;
+addEventListener('wheel',e=>{const t=e.timeStamp,pause=t-moletteT;moletteT=t;if(!auBout()){arrive=false;return}if(e.deltaY<=0){arrive=false;return}if(!arrive){if(pause<240)return;arrive=true}pousser(Math.min(e.deltaY*(e.deltaMode?30:1),120)/400)},{passive:true});
+let doigtY=null;addEventListener('touchstart',e=>{doigtY=auBout()?e.touches[0].clientY:null},{passive:true});addEventListener('touchmove',e=>{if(doigtY===null)return;const y=e.touches[0].clientY,d=doigtY-y;doigtY=y;pousser(d/(H*.32))},{passive:true});
+const cr=$('.croix');if(matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{const d=Math.hypot(e.clientX-innerWidth+32,e.clientY-32);cr.style.opacity=d<150?mix(1,.14,borne((d-30)/120)):''},{passive:true});
+// Fenêtre de visibilité d'un texte : entre en [a, a+m], sort en [b-m, b] ; m en fraction du parcours.
+function voir(el,p,a,b,m=.02,dy=40){if(FIXE)return 0;const e=a<=0?1:doux(p,a,a+m),s=b>=1?0:doux(p,b-m,b),o=e*(1-s);if(el._o===o&&o===0)return 0;el._o=o;el.style.opacity=o;el.style.visibility=o>.002?'visible':'hidden';el.style.transform=`translate3d(0,${((1-e)*dy-s*dy).toFixed(1)}px,0)`;return o}
+let largeur=0;function tailler(f){const g=()=>{if(innerWidth===largeur&&matchMedia('(hover:none)').matches&&Math.abs(innerHeight-H)<140)return;largeur=W=innerWidth;H=FIXE?innerHeight:$('.scene').clientHeight||innerHeight;f();if(FIXE)dessine(pos,16);else{pos=borne(scrollY/course());demande()}};addEventListener('resize',g);g()}
+// Tout est decoupe en images : la page avance image par image, comme le film. Rien n'est interpole.
+const NB=175,cv=$('canvas'),x=cv.getContext('2d',{alpha:false}),C=$$('.c'),credit=$('.credit');
+const VUES=[[0,14],[1,14],[19,48],[55,80],[88,108],[93,108],[98,108],[84,108],[114,118],[122,126],[130,134],[138,142],[146,150],[162,999]]; // premiere et derniere image de chaque papier
+haltes=[0,10,30,68,103,117,125,133,141,149,174].map(v=>(v+.5)/NB);haltes[0]=0;haltes[10]=1;
+const img=s=>{const i=new Image;i.src='img/bobine/'+s+'.webp';return i};
+const fond=img('bobine-fond'),questions=img('bobine-questions'),types=img('bobine-genres'),choix=[0,1,2].map(k=>img('bobine-choix-'+k)),morceaux=[0,1,2,3,4,5,6].map(k=>img('bobine-morceau-'+k)),vues=Array.from({length:40},(_,k)=>img('bobine-i'+String(k).padStart(2,'0')));
+window.pret=Promise.all([fond,questions,types,...choix,...morceaux,...vues].map(i=>i.decode())).then(()=>{derniere=-1;if(FIXE)dessine(0);else demande()});
+let derniere=-1,U=1;const h=(a,b=0)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s)},tr=(a,b=0)=>h(a,b)*2-1;
+const couvrir=(i,X,Y,w,hh)=>{const r=Math.max(w/i.width,hh/i.height),sw=w/r,sh=hh/r;x.drawImage(i,(i.width-sw)/2,(i.height-sh)/2,sw,sh,X,Y,w,hh)};
+const lumiere=(n,dx=0,dy=0)=>{const j=4*U;x.drawImage(fond,-j*3+tr(n,1)*j+dx,-j*3+tr(n,2)*j+dy,W+j*6,H+j*6)};
+// Une bande verticale : base noire, images, perforations traversees par la lumiere. av : avance, en images.
+function bande(cx,cy,l,angle,av,quoi,long){const hi=l*.60,pas=hi*1.075,marge=l*.125,li=l-2*marge;x.save();x.translate(cx,cy);x.rotate(angle);
+  x.fillStyle='#050d0e';x.fillRect(-l/2,-long/2,l,long);const k0=Math.floor(av-long/2/pas)-1,k1=Math.ceil(av+long/2/pas)+1;
+  for(let k=k0;k<=k1;k++){const y=(av-k)*pas*-1-hi/2;const yy=y; if(yy>long/2||yy+hi<-long/2)continue;quoi(k,-li/2,yy,li,hi);
+    x.fillStyle='#d6f3dc';for(let j=0;j<4;j++){const py=yy+pas*(j+.12)/4+hi*.0;for(const sx of[-l/2+marge*.27,l/2-marge*.27-marge*.44]){x.beginPath();x.roundRect(sx,py,marge*.44,pas*.105,marge*.07);x.fill()}}
+    if(l>W*.3){x.save();x.translate(-l/2+marge*.14,yy+hi*.55);x.rotate(-Math.PI/2);x.fillStyle='#7ccaa0';x.font=`500 ${marge*.13}px Archivo`;x.fillText(`BOBINE  ${((k%40)+40)%40+1}`,0,0);x.restore()}}
+  x.restore()}
+const plan=(k,X,Y,w,hh)=>couvrir(vues[((k%40)+40)%40],X,Y,w,hh);
+const tire=n=>Math.floor(n/3)+[0,.0,.55][n%3]; // le film est arrete deux images, tire pendant la troisieme
+function papier(i,cx,cy,l,a){x.save();x.translate(cx,cy);x.rotate(a);const hh=l*i.height/i.width;x.globalAlpha=.34;x.fillStyle='#020708';x.fillRect(-l/2+l*.03,-hh/2+l*.05,l*.97,hh*.97);x.globalAlpha=1;x.drawImage(i,-l/2,-hh/2,l,hh);x.restore()}
+// Les genres du catalogue, colles un a un sur leur pellicule.
+const GENRES=['Western','Animation','Horror','Comedy','Science fiction','Romance','Thriller','Music'];
+function etiquette(t,cx,cy,c,a,i,n){x.save();x.font=`430 ${c}px Archivo`;x.fontStretch='expanded';x.letterSpacing=`${-c*.045}px`;const l=x.measureText(t).width/2+c*.3,b=c*.72;x.translate(cx+tr(n,i+110)*U,cy+tr(n,i+130)*U);x.rotate(a+tr(n,i+150)*.004);const bord=(d,al,cl)=>{x.globalAlpha=al;x.fillStyle=cl;x.beginPath();for(let k=0;k<=14;k++)x.lineTo(-l+k/14*l*2+d,-b+tr(k,i)*c*.05+d);for(let k=1;k<4;k++)x.lineTo(l+tr(k,i+7)*c*.10+d,-b+k/4*b*2+d);for(let k=14;k>=0;k--)x.lineTo(-l+k/14*l*2+d,b+tr(k,i+3)*c*.05+d);for(let k=3;k>0;k--)x.lineTo(-l+tr(k,i+9)*c*.10+d,-b+k/4*b*2+d);x.closePath();x.fill()};bord(c*.09,.35,'#020708');bord(0,1,'#f6f1e2');x.fillStyle='#061214';x.textAlign='center';x.textBaseline='alphabetic';x.fillText(t,0,c*.34);x.restore()}
+function amorce(n,k){const cx=W/2+tr(n,3)*3*U,cy=H/2+tr(n,4)*4*U,R=Math.hypot(W,H),a=-Math.PI/2+k/20*Math.PI*2,r=Math.min(W,H);
+  x.fillStyle='#bfe6cd';x.fillRect(0,0,W,H);x.fillStyle='#8fcfae';x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,R,-Math.PI/2,a);x.closePath();x.fill();
+  x.strokeStyle='#0a3b36';x.lineWidth=3*U;x.beginPath();x.moveTo(0,cy);x.lineTo(W,cy);x.moveTo(cx,0);x.lineTo(cx,H);x.stroke();x.lineWidth=7*U;for(const q of[.47,.41]){x.beginPath();x.arc(cx,cy,r*q,0,7);x.stroke()}
+  x.lineWidth=5*U;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);x.stroke();
+  x.fillStyle='#061214';const t=Math.min(W*.44,H*.62);x.font=`430 ${t}px Archivo`;x.fontStretch='expanded';x.letterSpacing=`${-t*.075}px`;x.textAlign='center';x.textBaseline='alphabetic';x.fillText('5.4',cx-t*.03,cy+t*.35);x.textAlign='start';x.letterSpacing='0px';x.fontStretch='normal';
+  for(let i=0;i<9;i++){x.fillStyle=h(n,i)>.5?'#061214':'#f6f1e2';const s=h(n,i+20)*3*U+1;x.fillRect(h(n,i+40)*W,h(n,i+60)*H,s*(h(n,i+80)>.9?.6:1),s*(h(n,i+80)>.85?26:1))}}
+// Le parcours du film de visite : a cinq reponses, trois films, chacun avec son heure de fin.
+const FIN=['ends 22:51','ends 22:35','ends 22:36'];
+function troisFilms(n){lumiere(n);const mob=W<700,l=mob?W*.45:Math.min(W*.245,H*.41),P=mob?[[.27,.215,-.05],[.73,.265,.045],[.47,.565,-.025]]:[[.19,.36,-.045],[.475,.385,.03],[.765,.35,-.025]];
+  P.forEach(([a,b,g],k)=>{const d=n-153-k*3;if(d<0)return;papier(choix[k],W*a+tr(n,k)*1.5*U,H*b+tr(n,k+30)*1.5*U-(d<1?H*.05:0),l*(d<1?1.12:1),g*(d<1?2.4:1)+tr(n,k+5)*.005)});
+  P.forEach(([a,b],k)=>{if(n<164+k*2)return;etiquette(FIN[k],W*a+l*(k%2?-.12:.12),H*b+l*.70,mob?W*.046:l*.105,[.03,-.035,.02][k],k+20,n)})}
+dessine=p=>{if(FIXE)p=.42;const n=Math.min(NB-1,Math.floor(p*NB));if(n===derniere||!fond.complete)return;derniere=n;x.setTransform(U*0+dpr,0,0,dpr,0,0);const mob=W<700,L=Math.max(W,H)*1.6;
+  if(n<17){lumiere(n);bande(mob?W*.64:W*.66,H*.5,mob?W*.86:W*.47,-.105,tire(n),plan,L);
+    const q=mob?[[.12,.36,.5,-.16,0,2],[.9,.62,.46,.13,3,6],[.18,.68,.42,.09,1,10]]:[[.10,.24,.23,-.13,2,1],[.27,.47,.21,.08,0,4],[.93,.70,.23,.12,3,7],[.40,.15,.19,-.06,5,10],[.06,.70,.20,.1,6,12]];
+    for(const[a,b,l,r,k,d]of q)if(n>=d-1)papier(morceaux[k],W*a+tr(n,k)*1.5*U,H*b+tr(n,k+30)*1.5*U,W*l,r+tr(n,k+5)*.006)}
+  else if(n<50){lumiere(n);const e=borne((n-17)/7),l=mix(mob?W*.86:W*.47,mob?H*1.02:W*1.22,e*e*(3-2*e));bande(mix(mob?W*.64:W*.66,W/2,e),H/2,l,mix(-.105,.012,e),n<24?tire(n):Math.floor(n)+[0,0][n%2],plan,Math.max(L,l*1.6))}
+  else if(n<82){const g=i=>(i+(mob?6:0))%8;x.fillStyle='#061214';x.fillRect(0,0,W,H);lumiere(n);const nb=mob?5:8,l=mob?W*.33:W*.158,e=borne((n-50)/6);for(let i=0;i<nb;i++){const cx=W/2+(i-(nb-1)/2)*l*1.09;bande(cx,H/2,l,-.14,(i%2?1:-1)*n*.5+i*7,(k,X,Y,w,hh)=>x.drawImage(types,((k%6)+6)%6*300+1,g(i)*212+1,298,210,X,Y,w,hh),L*1.2)}
+    for(let i=0;i<nb;i++){const v=53+(i*3%nb)*2;if(n<v)continue;etiquette(GENRES[g(i)],W/2+(i-(nb-1)/2)*l*1.09,H*(mob?[.5,.17,.34,.5,.2][i]:[.44,.2,.36,.13,.5,.27,.56,.22][i]),l*(mob?.165:.15),n<v+1?-.02:.05-i%3*.05,i,n)}if(e<1){x.globalAlpha=(1-e)*.8;x.fillStyle='#e9fbe9';x.fillRect(0,0,W,H);x.globalAlpha=1}}
+  else if(n<111)amorce(n,(n-82)%20+1);
+  else if(n<151){lumiere(n);const l=mob?W*1.30:Math.min(W*.86,H*1.42),q=(n-111)>>3,e=(n-111)%8,av=q-(q&&e<2?[.62,.2][e]:0);bande(mob?W*.5:W*.45,mob?H*.40:H*.5,l,-.03,av,(k,X,Y,w,hh)=>{if(k>=0&&k<5)x.drawImage(questions,k*900,0,900,720,X,Y,w,hh);else plan(k+40,X,Y,w,hh)},L)}
+  else troisFilms(n);
+  if(!FIXE)credit.style.opacity=(n>49&&n<82)||n>150?.75:0;
+  if(!FIXE)C.forEach((c,i)=>{const[a,b]=VUES[i],on=n>=a&&n<b+1;c.style.visibility=on?'visible':'hidden';if(on&&i)c.style.transform=`translate(${(tr(n,i+50)*1.3).toFixed(1)}px,${((n-a<2?-14:0)+tr(n,i+70)*1.3).toFixed(1)}px) rotate(${((n-a<2?-1.6:0)+tr(n,i)*.25).toFixed(2)}deg)`})};
+let dpr=1;
+tailler(()=>{dpr=Math.min(devicePixelRatio||1,1.5);U=Math.max(.6,W/1440);cv.width=W*dpr;cv.height=H*dpr;derniere=-1});
+</script></body></html>
